@@ -1,0 +1,16 @@
+varianza explicada [0.66, 0.68]
+ref semilla 0 TODOS68 HMM      acc 0.829 F1m 0.767 | Despl 0.74 Groom 0.55 Inmov 0.76 Reari 0.88 Resti 0.90 | F1pond por rata min 0.73 med 0.83
+ref semilla 1 TODOS68 HMM      acc 0.831 F1m 0.762 | Despl 0.74 Groom 0.52 Inmov 0.76 Reari 0.88 Resti 0.91 | F1pond por rata min 0.73 med 0.83
+ref semilla 2 TODOS68 HMM      acc 0.830 F1m 0.763 | Despl 0.75 Groom 0.52 Inmov 0.76 Reari 0.88 Resti 0.91 | F1pond por rata min 0.72 med 0.83
+ref semilla 3 TODOS68 HMM      acc 0.831 F1m 0.761 | Despl 0.74 Groom 0.52 Inmov 0.76 Reari 0.88 Resti 0.91 | F1pond por rata min 0.73 med 0.82
++cnn semilla 0 TODOS68 HMM     acc 0.847 F1m 0.789 | Despl 0.76 Groom 0.60 Inmov 0.78 Reari 0.88 Resti 0.92 | F1pond por rata min 0.71 med 0.85
++cnn semilla 1 TODOS68 HMM     acc 0.851 F1m 0.791 | Despl 0.75 Groom 0.61 Inmov 0.79 Reari 0.88 Resti 0.93 | F1pond por rata min 0.74 med 0.85
++cnn semilla 2 TODOS68 HMM     acc 0.850 F1m 0.789 | Despl 0.75 Groom 0.60 Inmov 0.79 Reari 0.88 Resti 0.93 | F1pond por rata min 0.71 med 0.85
++cnn semilla 3 TODOS68 HMM     acc 0.845 F1m 0.782 | Despl 0.75 Groom 0.58 Inmov 0.78 Reari 0.88 Resti 0.92 | F1pond por rata min 0.74 med 0.84
+dif acc             media +0.018 IC95 [+0.003, +0.035]
+dif F1m             media +0.023 IC95 [+0.005, +0.045]
+dif Desplazamiento  media +0.005 IC95 [-0.016, +0.024]
+dif Grooming        media +0.065 IC95 [-0.024, +0.161]
+dif Inmovilidad     media +0.026 IC95 [+0.004, +0.053]
+dif Rearing         media +0.002 IC95 [-0.023, +0.021]
+dif Resting         media +0.018 IC95 [-0.001, +0.039]

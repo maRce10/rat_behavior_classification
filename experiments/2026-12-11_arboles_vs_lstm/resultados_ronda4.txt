@@ -1,0 +1,31 @@
+varianza explicada [0.66, 0.68]
+ref (v06+ctx+silueta) SEL51 HMM acc 0.823 F1m 0.756 | Despl 0.74 Groom 0.51 Inmov 0.76 Reari 0.87 Resti 0.90 | F1pond por rata min 0.73 med 0.82
+ref (v06+ctx+silueta) CONF17 HMM acc 0.845 F1m 0.790 | Despl 0.74 Groom 0.62 Inmov 0.76 Reari 0.91 Resti 0.92 | F1pond por rata min 0.72 med 0.83
+ref (v06+ctx+silueta) TODOS68 HMM acc 0.829 F1m 0.767 | Despl 0.74 Groom 0.55 Inmov 0.76 Reari 0.88 Resti 0.90 | F1pond por rata min 0.73 med 0.83
++cnn SEL51 HMM                 acc 0.839 F1m 0.771 | Despl 0.76 Groom 0.52 Inmov 0.78 Reari 0.88 Resti 0.91 | F1pond por rata min 0.71 med 0.83
++cnn CONF17 HMM                acc 0.870 F1m 0.823 | Despl 0.74 Groom 0.72 Inmov 0.80 Reari 0.90 Resti 0.95 | F1pond por rata min 0.73 med 0.86
++cnn TODOS68 HMM               acc 0.847 F1m 0.789 | Despl 0.76 Groom 0.60 Inmov 0.78 Reari 0.88 Resti 0.92 | F1pond por rata min 0.71 med 0.85
+solo cnn+ctx SEL51 HMM         acc 0.818 F1m 0.726 | Despl 0.71 Groom 0.41 Inmov 0.75 Reari 0.86 Resti 0.90 | F1pond por rata min 0.57 med 0.81
+solo cnn+ctx CONF17 HMM        acc 0.845 F1m 0.787 | Despl 0.72 Groom 0.62 Inmov 0.78 Reari 0.88 Resti 0.93 | F1pond por rata min 0.75 med 0.85
+solo cnn+ctx TODOS68 HMM       acc 0.825 F1m 0.748 | Despl 0.72 Groom 0.49 Inmov 0.76 Reari 0.86 Resti 0.91 | F1pond por rata min 0.75 med 0.80
+ref (v06+ctx+silueta)
+[[1530    7  475  109   13]
+ [   4  460  537   25   39]
+ [ 391  124 7808  742  943]
+ [  59    9  580 5510    0]
+ [   6    0 1158    0 9999]]
++cnn
+[[ 1548     8   497    74     7]
+ [    7   492   526     0    40]
+ [  349    76  8125   637   821]
+ [   42     0   700  5416     0]
+ [    0     0   877     0 10286]]
+solo cnn+ctx
+[[ 1449     0   592    86     7]
+ [    2   359   651     0    53]
+ [  388    25  8001   648   946]
+ [   80     0   836  5242     0]
+ [    0     8   978    31 10146]]
+ref (v06+ctx+silueta) episodios de grooming detectados (>=50% de ventanas): 16 de 39
++cnn episodios de grooming detectados (>=50% de ventanas): 16 de 39
+solo cnn+ctx episodios de grooming detectados (>=50% de ventanas): 11 de 39

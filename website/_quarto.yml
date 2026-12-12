@@ -1,0 +1,40 @@
+project:
+  type: website
+  output-dir: _site
+  resources:
+    - data/*.csv
+
+execute:
+  echo: false
+  warning: false
+  message: false
+
+website:
+  title: "Rat behavior models"
+  description: "Automatic classification of rat behavior in video"
+  page-navigation: true
+  navbar:
+    background: "#ffffff"
+    foreground: "#408AB4"
+    left:
+      - href: index.qmd
+        text: Home
+      - href: data.qmd
+        text: Videos and labels
+      - href: methods.qmd
+        text: How the models work
+      - href: comparison.qmd
+        text: Model comparison
+      - href: agreement.qmd
+        text: Time, episodes and presence
+  page-footer:
+    center: "Centro de Investigación en Neurociencias, Universidad de Costa Rica"
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: true
+    toc-depth: 3
+    fig-align: center
+    fig-dpi: 300

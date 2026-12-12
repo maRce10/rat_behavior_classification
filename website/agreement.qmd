@@ -1,0 +1,108 @@
+---
+title: "Time, episodes and presence"
+subtitle: "What the best model can be used to measure"
+---
+
+```{r setup}
+source("_common.R")
+lv <- rd("agreement_levels.csv"); eth <- rd("ethograms.csv")
+lv$behavior <- factor(lv$behavior, BEH)
+cmp <- subset(lv, source %in% c("Model", "Second annotator"))
+```
+
+## Four questions, four checks
+
+A model that labels every moment of a video can be used to answer different questions, and it can be good at one and poor at
+another:
+
+| Question | Check | What can go wrong |
+|---|---|---|
+| **What is the rat doing at each moment?** | Moment by moment (F1 of the windows) | Every disagreement counts |
+| **How much time does it spend on each behavior?** | Seconds of each behavior per clip | Errors in opposite directions cancel out; a consistent bias does not |
+| **How many times does it start each behavior?** | Episodes: each episode of the reference must be matched by one of the model that overlaps it by at least half | One wrong moment in the middle of a long episode splits it in two |
+| **Does it show the behavior at all?** | Presence or absence in each clip | One short false episode is enough to say "present" |
+
+All four were measured for the best model and for a second person, both compared with the reference person, on the 45 clips
+labelled by both people. The model was always tested on animals it had not seen.
+
+## How it looks
+
+Each row is the sequence of behaviors of one clip, as labelled by each person and by the model.
+
+```{r, fig.height=4.2, fig.width=9}
+eth$behavior <- factor(eth$behavior, BEH); eth$track <- factor(eth$track, rev(c("Annotator 1 (reference)", "Annotator 2", "Model")))
+ggplot(eth, aes(xmin = t, xmax = t + 1/6, ymin = as.numeric(track) - 0.38, ymax = as.numeric(track) + 0.38, fill = behavior)) + geom_rect() +
+  facet_wrap(~clip, ncol = 1, scales = "free_x") + scale_fill_manual(values = BC, drop = FALSE) +
+  scale_y_continuous(breaks = 1:3, labels = levels(eth$track)) + labs(x = "Time (s)", y = NULL) + th +
+  theme(panel.grid.major.y = element_blank())
+```
+
+## Summary
+
+```{r, fig.height=5.2, fig.width=9}
+long <- rbind(data.frame(cmp[, c("source", "behavior")], check = "Moment by moment\n(F1)", value = cmp$F1_ventana),
+              data.frame(cmp[, c("source", "behavior")], check = "Time per clip\n(concordance)", value = cmp$dur_CCC),
+              data.frame(cmp[, c("source", "behavior")], check = "Episodes\n(F1)", value = cmp$ep_F1),
+              data.frame(cmp[, c("source", "behavior")], check = "Presence\n(agreement)", value = cmp$pres_acuerdo))
+long$check <- factor(long$check, unique(long$check)); long$behavior <- factor(long$behavior, rev(BEH))
+ggplot(long, aes(value, behavior, colour = source, shape = source)) + geom_point(size = 3.2) + facet_wrap(~check, nrow = 1) +
+  scale_colour_manual(values = c(Model = "#257de0", `Second annotator` = "#f47230")) + scale_x_continuous(limits = c(0.5, 1), breaks = c(0.6, 0.8, 1)) +
+  labs(x = "1 = perfect agreement with the reference person", y = NULL) + th + theme(panel.spacing.x = unit(1.4, "lines"))
+```
+
+## Time spent on each behavior
+
+Concordance (Lin's coefficient) is 1 when the seconds of a behavior are exactly the same as those of the reference in every clip.
+Bias is the average difference in seconds per clip (positive = more than the reference).
+
+```{r}
+tb <- function(s) subset(lv, source == s)
+m <- tb("Model"); h <- tb("Second annotator")
+kable(data.frame(Behavior = m$behavior, `Reference (s per clip)` = sprintf("%.1f", m$dur_ref),
+                 `Model: concordance` = f2(m$dur_CCC), `Model: bias (s)` = sprintf("%+.1f", m$dur_sesgo),
+                 `Person: concordance` = f2(h$dur_CCC), `Person: bias (s)` = sprintf("%+.1f", h$dur_sesgo), check.names = FALSE), align = "lrrrrr")
+```
+
+- **Time is what the model measures best.** For immobility and resting it agrees with the reference as well as or better than the
+  second person. The two people draw the line between these two behaviors differently: the second person marks 4 s more immobility
+  and 3 s less resting per clip.
+- **Grooming is underestimated** by about 1 s per clip, close to 30 % of the real grooming time. This is a bias, not only noise:
+  results on grooming time will be systematically low.
+
+## Number of episodes
+
+```{r}
+kable(data.frame(Behavior = m$behavior, `Reference (episodes per clip)` = sprintf("%.1f", m$ep_ref), `Model (episodes per clip)` = sprintf("%.1f", m$ep_otro),
+                 `Model: episodes found` = pct(m$ep_R), `Model: episode F1` = f2(m$ep_F1),
+                 `Person: episodes found` = pct(h$ep_R), `Person: episode F1` = f2(h$ep_F1), check.names = FALSE), align = "lrrrrrr")
+```
+
+- **Counting episodes is harder than measuring time.** The model finds fewer episodes than the reference: it merges or skips short ones.
+- For **locomotion** it is at the level of the second person; for **rearing** close to it.
+- For **grooming** it finds about half of the episodes, against 91 % for the second person. The problem is mostly **whole episodes
+  that are missed**, not episodes found with the wrong limits.
+- For **resting**, people also disagree on episodes (F1 0.55), so episode counts of resting are uncertain whoever makes them.
+
+## Presence in the clip
+
+```{r}
+kable(data.frame(Behavior = m$behavior, `Clips with the behavior` = pct(m$pres_ref),
+                 `Model: agreement` = pct(m$pres_acuerdo), `Model: present and found` = pct(m$pres_sens), `Model: absent and not marked` = ifelse(is.na(m$pres_esp), "–", pct(m$pres_esp)),
+                 `Person: agreement` = pct(h$pres_acuerdo), check.names = FALSE), align = "lrrrrr")
+```
+
+- Except for grooming, the model says whether a behavior is present almost as well as a person.
+- It **misses grooming in 30 % of the clips** where the reference saw it (the second person in 8 %).
+- It marks **locomotion** in a third of the clips where the reference saw none, probably because of short movements.
+
+## What the model can be used for
+
+::: {.callout-tip}
+## In practice
+- **Time spent** on locomotion, immobility, rearing and resting: ready, at about the level of a second person.
+- **Number of episodes** of locomotion and rearing: usable. Of immobility and resting: uncertain, also between people.
+- **Grooming**: time and episodes are underestimated. Results on grooming should be checked by a person until more labelled examples
+  are available.
+:::
+
+The same checks on all 68 clips (not only those labelled by two people) give very similar values for the model.

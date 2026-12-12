@@ -1,0 +1,9 @@
+*.joblib
+experiments/*/cnn/
+experiments/*/cnn3d/
+experiments/*/silueta/
+experiments/*/etiquetas_drive/
+experiments/*/__pycache__/
+website/_site/
+website/.quarto/
+website/*_files/

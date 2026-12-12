@@ -1,0 +1,4 @@
+model,f1_macro,accuracy,grooming_f1
+Original sequence network (LSTM),0.614,0.653,0.37
+Decision trees,0.668,0.726,0.34
+Decision trees + time context,0.697,0.775,0.34

@@ -1,0 +1,61 @@
+# Árboles con contexto temporal vs. LSTM v06 (11 dic 2026)
+
+Orden: `prep.py` (features v06 + contexto, ~7 s), `hgb.py`, `lstm.py`, `score.py`, desde esta carpeta, con el Python de `CIN-2/dlc-clean`. Todo en CPU. `prep.py` genera `data.joblib` (1,2 GB): borrarlo al terminar.
+
+- CV-rata: 5 grupos por rata, solo con los 51 videos de train. Es el criterio para elegir modelo.
+- TEST16: los mismos 7469 ventanas del reporte v06. TEST17 agrega el video excluido por la tilde de "correción".
+- Métricas con el suavizado de 7 ventanas de v06. Salida completa en `resultados.txt`.
+
+## Ronda 2: una rata fuera cada vez (criterio: ratas nuevas)
+
+`etiquetas.py` (duración y reparto de conductas), `ronda2.py` (variables de movimiento fino G y de quietud Q, suavizado HMM; ~27 min), `confirma.py` (17 videos de test con su rata excluida del train). Salida en `resultados_ronda2.txt`.
+
+Quietud + HMM mejoró en los 51 videos de selección (F1 0,72 a 0,75) pero NO en los 17 de confirmación (0,79 en ambos). Se mantiene como referencia el modelo de la ronda 1 (variables v06 + contexto). Las variables de movimiento fino no ayudaron a Grooming.
+
+## Ronda 3: silueta y movimiento de píxeles (definición de Resting = echada)
+
+`silueta.py` recorta la rata alrededor del centroide DLC (cámara cenital, rata blanca) y mide forma de la silueta y movimiento de píxeles; salida en `silueta/` (1 min con 16 procesos). `ronda3.py` compara con una rata fuera (entrenando con los 68 videos). Salida en `resultados_ronda3.txt`.
+
+- La forma de la silueta no separa Resting de Inmovilidad (AUC ~0,5): desde arriba no se ve la postura echada.
+- El movimiento de píxeles sí (AUC 0,88): Resting tiene menos micromovimiento.
+- 68 videos: accuracy 0,806 a 0,829, F1 0,759 a 0,767, Resting 0,87 a 0,90, peor rata 0,70 a 0,73. En los 17 de confirmación, sin cambio.
+
+## Ronda 4: rasgos de CNN preentrenada sobre el recorte de la rata
+
+`cnn_rasgos.py` (Python de `~/perch_work/venv`, GPU, 4 min): EfficientNetV2-S de ImageNet congelada sobre un recorte 224x224 centrado en la rata, dos corrientes (apariencia y diferencias entre fotogramas). Salida en `cnn/` (790 MB; regenerable). `ronda4.py`: PCA 32+32 y estadísticas en ventanas de 0,5/1,5/5 s, una rata fuera. Salida en `resultados_ronda4.txt`.
+
+Primera mejora que se repite en selección y confirmación. 68 videos: F1 0,767 a 0,789, Grooming 0,55 a 0,60, Resting 0,90 a 0,92. Confirmación (17): F1 0,79 a 0,82, Grooming 0,62 a 0,72. Grooming mejora por menos falsos positivos; los episodios detectados no cambian (16 de 39). Una sola semilla.
+
+## Acuerdo entre anotadoras (techo humano)
+
+`acuerdo.py` compara Allen (las etiquetas del proyecto, archivos idénticos) con Silena en los 45 clips del dataset que ambas etiquetaron. CSV copiados de Drive a `etiquetas_drive/`. Salida en `resultados_acuerdo.txt`.
+
+A nivel ventana: acuerdo 0,87, kappa 0,82, F1 macro 0,87. F1 por clase: Desplazamiento 0,78, Grooming 0,93, Inmovilidad 0,83, Rearing 0,95, Resting 0,86. La mayor parte del desacuerdo es Resting de Allen marcado Inmovilidad por Silena.
+
+## Ronda 5: semillas de la CNN
+
+`ronda5.py`, 4 semillas, una rata fuera, 68 videos (`resultados_ronda5.txt`). Ref F1 0,761–0,767; +cnn 0,782–0,791.
+Diferencia (bootstrap por rata): F1 macro +0,023 [IC95 +0,005, +0,045]; exactitud +0,018 [+0,003, +0,035]; Inmovilidad +0,026 [+0,004, +0,053]; Grooming +0,065 [-0,024, +0,161]. La mejora de la CNN se confirma.
+
+## Clips recuperados
+
+Los 3 clips etiquetados sin video se ubicaron dentro de las sesiones completas de CINNAS (`ubicar_clips.py`, control positivo `control_ubicar.py`: 4/4 con error 0,1 s) y se recortaron a `CIN-2/videos_recuperados/` (ver su README). El de la rata 04 tiene confianza media (¿PRE o POST?).
+
+## Ronda 6: R3D-18
+
+`r3d_rasgos.py` → `cnn3d/` (512 por cada 4 cuadros, clip de 16 cuadros, recorte 224→112). `ronda6.py` compara +cnn vs +cnn+r3d vs +r3d (4 semillas, IC por rata). Resultados en `ronda6.log`.
+Resultado: R3D-18 no aporta. +cnn+r3d vs +cnn: F1 macro -0,003 [IC95 -0,019, +0,013]; Grooming -0,005 [-0,077, +0,054]. Solo r3d en lugar de la CNN 2D empeora (-0,018). Mejor configuración vigente: v06 + contexto + silueta + CNN 2D (F1 ~0,79, rata fuera).
+
+## Ronda 7: clips recuperados y peso de Grooming
+
+`ronda7.py` (probabilidades crudas, 4 semillas; `CIN_EXTRA` en `common.py` agrega clips de `videos_recuperados/`) y `analiza7.py` (factor para Grooming antes del HMM, elegido de forma anidada por rata). Evaluado siempre sobre los mismos 68 videos. Salida en `resultados_ronda7.txt`.
+
+- +clips 13 y 17: F1 macro 0,788 → 0,799; Grooming 0,60 → 0,65 (sensibilidad 0,46 → 0,54). IC95 por rata de la diferencia F1m [-0,012, +0,033], Grooming [-0,061, +0,157].
+- Peso de Grooming (anidado), sin clips: F1m +0,006, Grooming 0,63. Con los clips ya no suma (0,798).
+- Ninguna mejora es significativa sola; van en la dirección esperada. Clip de la rata 04 no incluido (falta confirmar PRE/POST).
+
+## Concordancia a cuatro niveles (`niveles.py` → `resultados_niveles.txt`)
+Mejor modelo (ronda 7, +clips, peso de Grooming anidado, rata fuera) vs Allen, y Silena vs Allen en los 45 clips con dos anotadores:
+F1 por ventana; duración por video (sesgo, error absoluto, CCC de Lin); episodios (conteo por video con CCC; P/R/F1 de episodios
+emparejados con IoU ≥ 0,5); presencia/ausencia por video (acuerdo, sensibilidad, especificidad).
+Duración: el modelo está cerca de las personas (CCC 0,80–0,99). Episodios: Grooming e Inmovilidad son los más débiles (F1 0,58 y 0,55).

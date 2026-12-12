@@ -1,0 +1,65 @@
+---
+title: "Rat behavior models"
+subtitle: "Research on automatic classification of rat behavior in video"
+---
+
+::: hero
+Scoring rat behavior from video by hand takes hours for every hour of recording. This site documents how we developed models
+that do it automatically: the videos and labels they learned from, how they work, every version that was compared, and how
+close they come to a second person labelling the same videos.
+:::
+
+![The five behaviors, seen from above. Dots and lines are the body points tracked automatically in every frame.](figures/behaviors.png)
+
+## Why
+
+In studies of behavior, the same questions come up again and again: **how much time** does each animal spend doing each thing,
+**how often** does it start doing it, and **does it do it at all**. A model that labels every moment of a video answers all three,
+but each question needs its own check: a model can be good at one and poor at another.
+
+The models recognize five behaviors in videos filmed from above:
+
+| Behavior | What the rat does |
+|---|---|
+| **Locomotion** | Walks or runs across the arena |
+| **Grooming** | Cleans its face or body with the paws or mouth |
+| **Immobility** | Stays still but upright and alert |
+| **Rearing** | Stands on the hind legs, often against the wall |
+| **Resting** | Lies down flat, as if to sleep |
+
+## How the work was done
+
+```{mermaid}
+%%{init: {'flowchart': {'wrappingWidth': 700}}}%%
+flowchart LR
+  A["<b>Videos</b><br/>labelled moment<br/>by moment"] --> B["<b>Tracking</b><br/>of body points<br/>in every frame"]
+  B --> C["<b>Training</b><br/>of candidate models"]
+  C --> D["<b>Comparison</b><br/>on animals not used<br/>for training"]
+  D -- "improve and repeat" --> C
+```
+
+| Page | Content |
+|---|---|
+| [Videos and labels](data.qmd) | The videos, how people labelled them, and how much of each behavior there is |
+| [How the models work](methods.qmd) | From the video to a behavior for every moment, and how the models were tested |
+| [Model comparison](comparison.qmd) | All the versions that were tried, and what each one showed |
+| [Time, episodes and presence](agreement.qmd) | How well the best model measures time spent, number of episodes and presence, compared with a second person |
+
+## Main findings
+
+- **Simple decision trees with information about what happens before and after each moment beat a sequence network.** They were
+  also faster to train and easier to understand.
+- **Looking at the image of the rat, not only at the tracked points, helped.** It is the only change whose benefit is clear beyond
+  chance, mainly because it separates lying down from standing still.
+- **The model measures time spent in each behavior almost as well as a second person**, except for grooming, which it underestimates.
+- **Counting episodes is harder than measuring time.** The model splits or misses short episodes, and grooming remains the main gap:
+  it finds about half of the grooming episodes, while two people agree on more than nine in ten.
+- **More examples of grooming helped more than any change to the model.** Grooming takes only 3 % of the labelled time.
+
+## Code
+
+The experiment scripts are in the [experiments](https://github.com/maRce10/rat_behavior_classification/tree/main/experiments)
+folder of the repository. The tracking of body points and the earlier sequence network come from a pipeline developed in the lab by
+Laura Montes.
+
+This research was done at the Centro de Investigación en Neurociencias (Neuroscience Research Center) of the Universidad de Costa Rica.

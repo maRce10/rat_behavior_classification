@@ -1,0 +1,32 @@
+varianza explicada [0.66, 0.68]
+varianza R3D 0.79
++cnn semilla 0 TODOS68 HMM     acc 0.847 F1m 0.789 | Despl 0.76 Groom 0.60 Inmov 0.78 Reari 0.88 Resti 0.92 | F1pond por rata min 0.71 med 0.85
++cnn semilla 1 TODOS68 HMM     acc 0.851 F1m 0.791 | Despl 0.75 Groom 0.61 Inmov 0.79 Reari 0.88 Resti 0.93 | F1pond por rata min 0.74 med 0.85
++cnn semilla 2 TODOS68 HMM     acc 0.850 F1m 0.789 | Despl 0.75 Groom 0.60 Inmov 0.79 Reari 0.88 Resti 0.93 | F1pond por rata min 0.71 med 0.85
++cnn semilla 3 TODOS68 HMM     acc 0.845 F1m 0.782 | Despl 0.75 Groom 0.58 Inmov 0.78 Reari 0.88 Resti 0.92 | F1pond por rata min 0.74 med 0.84
++cnn+r3d semilla 0 TODOS68 HMM acc 0.841 F1m 0.783 | Despl 0.75 Groom 0.59 Inmov 0.77 Reari 0.89 Resti 0.91 | F1pond por rata min 0.76 med 0.84
++cnn+r3d semilla 1 TODOS68 HMM acc 0.847 F1m 0.790 | Despl 0.74 Groom 0.61 Inmov 0.78 Reari 0.89 Resti 0.92 | F1pond por rata min 0.77 med 0.83
++cnn+r3d semilla 2 TODOS68 HMM acc 0.843 F1m 0.783 | Despl 0.75 Groom 0.58 Inmov 0.78 Reari 0.89 Resti 0.91 | F1pond por rata min 0.76 med 0.83
++cnn+r3d semilla 3 TODOS68 HMM acc 0.841 F1m 0.785 | Despl 0.75 Groom 0.60 Inmov 0.78 Reari 0.89 Resti 0.91 | F1pond por rata min 0.75 med 0.83
++r3d semilla 0 TODOS68 HMM     acc 0.831 F1m 0.765 | Despl 0.74 Groom 0.53 Inmov 0.76 Reari 0.89 Resti 0.90 | F1pond por rata min 0.72 med 0.82
++r3d semilla 1 TODOS68 HMM     acc 0.832 F1m 0.772 | Despl 0.75 Groom 0.56 Inmov 0.76 Reari 0.88 Resti 0.90 | F1pond por rata min 0.72 med 0.83
++r3d semilla 2 TODOS68 HMM     acc 0.837 F1m 0.775 | Despl 0.75 Groom 0.57 Inmov 0.77 Reari 0.88 Resti 0.91 | F1pond por rata min 0.72 med 0.84
++r3d semilla 3 TODOS68 HMM     acc 0.824 F1m 0.760 | Despl 0.74 Groom 0.53 Inmov 0.75 Reari 0.88 Resti 0.90 | F1pond por rata min 0.73 med 0.82
+
++cnn+r3d menos +cnn
+dif acc             media -0.005 IC95 [-0.018, +0.005]
+dif F1m             media -0.003 IC95 [-0.019, +0.013]
+dif Desplazamiento  media -0.001 IC95 [-0.018, +0.017]
+dif Grooming        media -0.005 IC95 [-0.077, +0.054]
+dif Inmovilidad     media -0.008 IC95 [-0.026, +0.007]
+dif Rearing         media +0.008 IC95 [-0.001, +0.024]
+dif Resting         media -0.011 IC95 [-0.032, +0.001]
+
++r3d menos +cnn
+dif acc             media -0.017 IC95 [-0.033, -0.004]
+dif F1m             media -0.018 IC95 [-0.034, -0.001]
+dif Desplazamiento  media -0.007 IC95 [-0.031, +0.011]
+dif Grooming        media -0.041 IC95 [-0.102, +0.035]
+dif Inmovilidad     media -0.023 IC95 [-0.051, -0.002]
+dif Rearing         media +0.002 IC95 [-0.008, +0.013]
+dif Resting         media -0.022 IC95 [-0.039, -0.004]

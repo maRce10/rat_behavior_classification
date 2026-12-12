@@ -1,0 +1,67 @@
+---
+title: "How the models work"
+subtitle: "From the video to a behavior for every moment"
+---
+
+```{mermaid}
+%%{init: {'flowchart': {'wrappingWidth': 500}}}%%
+flowchart TB
+  A["<b>Video</b><br/>30 frames per second"] --> B["<b>Body points</b><br/>14 points tracked in every frame"]
+  A --> C["<b>Image of the rat</b><br/>a square cut around its body"]
+  B --> D["<b>Measures of posture and movement</b><br/>for each 1.5-s window, and for the 5 to 10 s around it"]
+  C --> E["<b>Image measures</b><br/>shape, pixel motion and features<br/>from an image network"]
+  D --> F["<b>Decision trees</b><br/>give the probability of each behavior"]
+  E --> F
+  F --> G["<b>Smoothing</b><br/>removes changes too brief to be real"]
+  G --> H["<b>One behavior</b><br/>every 1/6 s"]
+```
+
+## Body points
+
+A pose-tracking network ([DeepLabCut](https://www.mackenziemathislab.org/deeplabcut)) was trained in the lab to find 14 points on the
+rat in every frame: nose, ears, four points along the spine, hips, tail base and three points along the tail (see the
+[figure on the home page](index.qmd)).
+
+## Measures of posture and movement
+
+The video is divided into windows of 1.5 s (45 frames), one starting every 1/6 s. For each window, the model gets measures such as
+body length and elongation, speed of the body and of the head, bending of the spine and distances between points, summarized as
+mean, variation, minimum and maximum.
+
+A single window is often not enough: a rat that stops for a moment while walking looks like a still rat. So the model also gets
+the same measures averaged over **1.5, 3, 5 and 10 s around each window**. This "time context" was the first large improvement.
+
+## Image measures
+
+Body points do not show everything. From above, a rat lying down and a rat standing still have almost the same points. Three kinds
+of image measures were added, all from a square cut around the rat:
+
+- **Shape of the silhouette** (area, length, width). It did not separate lying from standing.
+- **Pixel motion**: how much the image of the rat changes between frames. A resting rat moves much less than an immobile but alert
+  one, so this measure separated the two well.
+- **An image network** trained on millions of everyday photos, used without retraining. It turns each image of the rat, and the
+  difference between consecutive images, into numbers that describe its appearance. These are compressed to 64 numbers per frame
+  and summarized over 0.5, 1.5 and 5 s.
+
+## Decision trees and smoothing
+
+The classifier is a set of **decision trees** (gradient boosting) that gives, for each window, the probability of each behavior.
+Rare behaviors such as grooming are given more weight during training, so that the model does not ignore them.
+
+The probabilities are then **smoothed** with a model of how behaviors follow each other (a hidden Markov model). It prefers
+sequences in which a behavior lasts a while, and removes isolated changes of one or two windows.
+
+## How the models were tested
+
+The models will be used on **rats they have never seen**. An animal's own way of moving is easy to learn, so testing on new clips of
+the same animals gives scores that are too high. Every version was therefore tested **leaving one animal out**: the model is trained
+with all the other animals and tested on the one left out, and this is repeated for each of the 14 animals.
+
+- The scores pool the predictions for all animals.
+- Each version was trained 4 times with different random starts, and scores are averaged.
+- To judge whether a difference between two versions is real, the animals were resampled many times (bootstrap). A 95 % interval of
+  the difference that does not include zero means the improvement is unlikely to be chance.
+
+**Precision** is the share of the moments labelled as a behavior by the model that are correct, **recall** the share of the real
+moments of that behavior that the model found, and **F1** combines both (1 = perfect). **Macro F1** is the average F1 of the five
+behaviors, so rare behaviors count as much as common ones.

@@ -1,0 +1,28 @@
+base   g=1       F1m 0.788 (±0.004) acc 0.848 | Groom P 0.84 R 0.46 F1 0.60 | Despl 0.75 Groom 0.60 Inmov 0.79 Reari 0.88 Resti 0.93
+base   anidado   F1m 0.794 (±0.009) acc 0.848 | Groom P 0.72 R 0.56 F1 0.63 | Despl 0.75 Groom 0.63 Inmov 0.78 Reari 0.88 Resti 0.93
+base   fijo 1    F1m 0.788 (±0.004) acc 0.848 | Groom P 0.84 R 0.46 F1 0.60 | Despl 0.75 Groom 0.60 Inmov 0.79 Reari 0.88 Resti 0.93
+base   fijo 1.5  F1m 0.792 (±0.002) acc 0.849 | Groom P 0.81 R 0.50 F1 0.62 | Despl 0.75 Groom 0.62 Inmov 0.79 Reari 0.88 Resti 0.93
+base   fijo 2    F1m 0.794 (±0.004) acc 0.849 | Groom P 0.79 R 0.53 F1 0.63 | Despl 0.75 Groom 0.63 Inmov 0.78 Reari 0.88 Resti 0.93
+base   fijo 3    F1m 0.795 (±0.004) acc 0.849 | Groom P 0.76 R 0.55 F1 0.64 | Despl 0.75 Groom 0.64 Inmov 0.79 Reari 0.88 Resti 0.93
+base   fijo 4    F1m 0.798 (±0.006) acc 0.849 | Groom P 0.73 R 0.58 F1 0.65 | Despl 0.75 Groom 0.65 Inmov 0.79 Reari 0.88 Resti 0.93
+base   fijo 6    F1m 0.798 (±0.007) acc 0.849 | Groom P 0.69 R 0.61 F1 0.65 | Despl 0.75 Groom 0.65 Inmov 0.78 Reari 0.88 Resti 0.93
++clips g=1       F1m 0.799 (±0.004) acc 0.850 | Groom P 0.81 R 0.54 F1 0.65 | Despl 0.75 Groom 0.65 Inmov 0.78 Reari 0.89 Resti 0.92
++clips anidado   F1m 0.798 (±0.004) acc 0.849 | Groom P 0.75 R 0.57 F1 0.65 | Despl 0.75 Groom 0.65 Inmov 0.78 Reari 0.89 Resti 0.92
++clips fijo 1    F1m 0.799 (±0.004) acc 0.850 | Groom P 0.81 R 0.54 F1 0.65 | Despl 0.75 Groom 0.65 Inmov 0.78 Reari 0.89 Resti 0.92
++clips fijo 1.5  F1m 0.801 (±0.003) acc 0.849 | Groom P 0.77 R 0.57 F1 0.66 | Despl 0.75 Groom 0.66 Inmov 0.78 Reari 0.89 Resti 0.92
++clips fijo 2    F1m 0.801 (±0.002) acc 0.849 | Groom P 0.75 R 0.58 F1 0.66 | Despl 0.75 Groom 0.66 Inmov 0.78 Reari 0.89 Resti 0.92
++clips fijo 3    F1m 0.800 (±0.002) acc 0.849 | Groom P 0.72 R 0.60 F1 0.65 | Despl 0.75 Groom 0.65 Inmov 0.78 Reari 0.89 Resti 0.92
++clips fijo 4    F1m 0.798 (±0.002) acc 0.848 | Groom P 0.68 R 0.62 F1 0.65 | Despl 0.75 Groom 0.65 Inmov 0.78 Reari 0.89 Resti 0.92
++clips fijo 6    F1m 0.797 (±0.003) acc 0.847 | Groom P 0.64 R 0.65 F1 0.64 | Despl 0.75 Groom 0.64 Inmov 0.78 Reari 0.89 Resti 0.92
+
+Tabla final (g=1, +clips si mejora):
+
+Tabla final (anidado, +clips si mejora):
+Desplazamiento  prec 0.78 recall 0.73 F1 0.75
+Grooming        prec 0.75 recall 0.57 F1 0.65
+Inmovilidad     prec 0.77 recall 0.80 F1 0.78
+Rearing         prec 0.88 recall 0.89 F1 0.89
+Resting         prec 0.92 recall 0.92 F1 0.92
++clips         dif F1m +0.011 [-0.012, +0.033]  dif Grooming +0.051 [-0.061, +0.157]
+peso Grooming  dif F1m +0.006 [-0.011, +0.026]  dif Grooming +0.030 [-0.050, +0.131]
+ambos          dif F1m +0.010 [-0.007, +0.031]  dif Grooming +0.048 [-0.027, +0.142]
