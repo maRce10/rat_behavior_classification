@@ -140,7 +140,7 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Models tried</h1>
-<p class="subtitle lead">Changes tried on the current model, and what each one showed</p>
+<p class="subtitle lead">The alternatives tried, and what each one showed</p>
 </div>
 
 
@@ -166,7 +166,7 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>image shape and motion</strong>: the silhouette of the rat and how much its pixels change between frames;</li>
 <li><strong>image-network features</strong>: how the rat looks in the image and how that changes, from a network trained on everyday photos.</li>
 </ul>
-<p>Decision trees turn these into the probability of each behavior, grooming is given extra weight (the amount is chosen with the training animals only), and a smoothing step removes changes too brief to be real. Details are in <a href="./methods.html">Videos and methods</a>.</p>
+<p>Two classifiers turn these into the probability of each behavior: <strong>decision trees</strong>, which look at each window with its summaries of the seconds around it, and a <strong>temporal convolutional network</strong>, which reads the whole sequence of windows. Their probabilities are averaged. Grooming is given extra weight (the amount is chosen with the training animals only), and a smoothing step removes changes too brief to be real. Details are in <a href="./methods.html">Videos and methods</a>.</p>
 </section>
 <section id="how-changes-were-compared" class="level2">
 <h2 class="anchored" data-anchor-id="how-changes-were-compared">How changes were compared</h2>
@@ -175,6 +175,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="every-version" class="level2">
 <h2 class="anchored" data-anchor-id="every-version">Every version</h2>
+<p>The previous model used decision trees alone. Rows 2 to 4 are changes tried on it; rows 5 to 7 replace or join the trees with neural networks. Differences are against the previous model.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div>
@@ -188,12 +189,12 @@ ul.task-list li input[type="checkbox"] {
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <colgroup>
-<col style="width: 36%">
-<col style="width: 7%">
-<col style="width: 7%">
+<col style="width: 38%">
+<col style="width: 6%">
+<col style="width: 6%">
 <col style="width: 9%">
 <col style="width: 8%">
-<col style="width: 31%">
+<col style="width: 30%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -207,69 +208,56 @@ ul.task-list li input[type="checkbox"] {
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Current model</td>
+<td style="text-align: left;">Previous model (decision</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">trees)</td>
 <td style="text-align: right;">0.80</td>
 <td style="text-align: right;">85 %</td>
 <td style="text-align: right;">0.65</td>
 <td style="text-align: right;">0.66</td>
 <td style="text-align: right;"></td>
 </tr>
-<tr class="even">
-<td style="text-align: left;">+ image motion by body</td>
+<tr class="odd">
+<td style="text-align: left;">Trees + image motion by</td>
 <td style="text-align: right;"></td>
 <td style="text-align: right;"></td>
 <td style="text-align: right;"></td>
 <td style="text-align: right;"></td>
 <td style="text-align: right;"></td>
 </tr>
-<tr class="odd">
-<td style="text-align: left;">zone and head rhythm</td>
+<tr class="even">
+<td style="text-align: left;">body zone and head rhythm</td>
 <td style="text-align: right;">0.80</td>
 <td style="text-align: right;">85 %</td>
 <td style="text-align: right;">0.66</td>
 <td style="text-align: right;">0.67</td>
 <td style="text-align: right;">+0.005 [-0.012, +0.015]</td>
 </tr>
-<tr class="even">
-<td style="text-align: left;">+ second model on the</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-</tr>
 <tr class="odd">
-<td style="text-align: left;">sequence of predictions</td>
-<td style="text-align: right;">0.77</td>
-<td style="text-align: right;">83 %</td>
-<td style="text-align: right;">0.58</td>
-<td style="text-align: right;">0.61</td>
-<td style="text-align: right;">-0.031 [-0.057, -0.008]</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">+ minimum duration for</td>
+<td style="text-align: left;">Trees + second model</td>
 <td style="text-align: right;"></td>
 <td style="text-align: right;"></td>
 <td style="text-align: right;"></td>
 <td style="text-align: right;"></td>
 <td style="text-align: right;"></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">each behavior</td>
-<td style="text-align: right;">0.80</td>
-<td style="text-align: right;">85 %</td>
-<td style="text-align: right;">0.64</td>
-<td style="text-align: right;">0.66</td>
-<td style="text-align: right;">-0.001 [-0.004, +0.001]</td>
 </tr>
 </tbody>
 </table>
+<p>on the sequence of predictions | 0.77| 83 %| 0.58| 0.61| -0.031 [-0.057, -0.008]| |Trees + minimum duration for each behavior | 0.80| 85 %| 0.64| 0.66| -0.001 [-0.004, +0.001]| |Neural network instead of trees | 0.78| 82 %| 0.66| 0.61| -0.017 [-0.046, +0.012]| |Temporal network instead of trees | 0.77| 81 %| 0.66| 0.62| -0.028 [-0.073, +0.018]| |Current model: trees and temporal network averaged | 0.81| 85 %| 0.71| 0.69| +0.010 [-0.015, +0.042]|</p>
 </div>
 </div>
 <ul>
 <li><strong>Image motion by body zone</strong> (head, trunk, hindquarters), the direction of motion and the rhythm of head movements were meant to catch grooming. They separated resting from immobility well and helped locomotion a little, but not grooming: the rhythm of the head barely distinguishes grooming from immobility. The gain is within what changes between trainings and animals.</li>
 <li><strong>A second model</strong> reading the sequence of predictions of the first one made results worse, clearly beyond chance. What it learned from some rats did not hold for a new one.</li>
 <li><strong>A minimum duration for each behavior</strong> changed nothing: the smoothing step already removes changes that are too brief.</li>
+<li><strong>Neural networks instead of the trees</strong>, a dense network or a temporal convolutional network reading the sequence of windows, did not beat the trees on their own, and were worse at episodes. With 14 animals, more powerful models learn each rat’s quirks.</li>
+<li><strong>The trees and the temporal network averaged</strong> gave the best results on every measure, and became the current model. The two make different mistakes, so averaging corrects part of each one’s errors. Grooming F1 rose from 0.65 to 0.71 and episode F1 from 0.66 to 0.69, but the intervals still include zero: the gain points the right way but is not yet confirmed.</li>
 </ul>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -281,7 +269,7 @@ What this means for grooming
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>None of the changes improved grooming. With grooming taking only 3 % of the labelled time, more labelled examples of grooming are the most promising way forward.</p>
+<p>Only averaging the trees with the temporal network improved grooming, and not yet beyond chance. With grooming taking only 3 % of the labelled time, more labelled examples of grooming remain the most promising way forward.</p>
 </div>
 </div>
 

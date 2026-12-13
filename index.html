@@ -224,7 +224,7 @@ flowchart LR
 <ol type="1">
 <li><strong>Videos and labels.</strong> 68 clips of 14 animals (85 minutes) were labelled moment by moment by a trained person. A second person labelled 45 of the same clips, to know how much two people agree. Two clips whose video files were missing were found again inside the full session recordings.</li>
 <li><strong>Body points.</strong> A pose-tracking network finds 14 points on the rat in every frame.</li>
-<li><strong>Models.</strong> The model uses decision trees on the body points, the seconds around each moment, the shape and motion of the rat in the image, and features from an image network. Further changes were then tried on it (<a href="./models.html">Models tried</a>).</li>
+<li><strong>Models.</strong> The model reads the body points, the seconds around each moment, the shape and motion of the rat in the image, and features from an image network. Two classifiers combine them, decision trees and a temporal network that reads the sequence of moments, and their results are averaged. Several alternatives were tried (<a href="./models.html">Models tried</a>).</li>
 <li><strong>Testing on new rats.</strong> The models will be used on rats they have never seen, so every version was trained without one animal and tested on it, in turn for each of the 14 animals.</li>
 <li><strong>Four ways of measuring.</strong> The current model was checked not only moment by moment, but also for the time spent on each behavior, the number of episodes and whether a behavior appears at all, and compared with a second person (<a href="./performance.html">Performance in detail</a>).</li>
 </ol>
@@ -232,7 +232,7 @@ flowchart LR
 </section>
 <section id="performance-of-the-current-model" class="level2">
 <h2 class="anchored" data-anchor-id="performance-of-the-current-model">Performance of the current model</h2>
-<p>The current model combines body points, the seconds around each moment, image shape and motion, and image-network features. All values are for rats left out of training, averaged over 4 trainings.</p>
+<p>The current model combines body points, the seconds around each moment, image shape and motion, and image-network features, with decision trees and a temporal network averaged. All values are for rats left out of training, averaged over 4 trainings.</p>
 <div class="cell">
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
@@ -248,29 +248,29 @@ flowchart LR
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Locomotion</td>
-<td style="text-align: right;">0.78</td>
+<td style="text-align: right;">0.76</td>
+<td style="text-align: right;">0.71</td>
 <td style="text-align: right;">0.73</td>
-<td style="text-align: right;">0.75</td>
 <td style="text-align: right;">0.78</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Grooming</td>
-<td style="text-align: right;">0.75</td>
-<td style="text-align: right;">0.57</td>
-<td style="text-align: right;">0.65</td>
+<td style="text-align: right;">0.77</td>
+<td style="text-align: right;">0.67</td>
+<td style="text-align: right;">0.71</td>
 <td style="text-align: right;">0.93</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Immobility</td>
-<td style="text-align: right;">0.77</td>
-<td style="text-align: right;">0.80</td>
+<td style="text-align: right;">0.78</td>
+<td style="text-align: right;">0.79</td>
 <td style="text-align: right;">0.78</td>
 <td style="text-align: right;">0.83</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Rearing</td>
-<td style="text-align: right;">0.88</td>
-<td style="text-align: right;">0.89</td>
+<td style="text-align: right;">0.87</td>
+<td style="text-align: right;">0.90</td>
 <td style="text-align: right;">0.89</td>
 <td style="text-align: right;">0.95</td>
 </tr>
@@ -299,9 +299,9 @@ flowchart LR
 </div>
 <p>On the 45 clips labelled by both people:</p>
 <ul>
-<li><strong>Time spent</strong> on each behavior: the model is at the level of a second person, or better for immobility and resting. Grooming time is underestimated by about 30 %.</li>
-<li><strong>Number of episodes</strong> is harder: the model merges or skips short episodes. It is at the level of a person for locomotion, close for rearing, and finds only about half of the grooming episodes.</li>
-<li><strong>Presence</strong>: the model says whether a behavior occurs in a clip almost as well as a person, except for grooming, which it misses in 30 % of the clips where it occurs.</li>
+<li><strong>Time spent</strong> on each behavior: the model is at the level of a second person, or better for immobility and resting. Grooming time is underestimated by about 20 %.</li>
+<li><strong>Number of episodes</strong> is harder: the model merges or skips short episodes. It is at the level of a person for locomotion, close for rearing, better than a second person for resting, and finds 57 % of the grooming episodes (a person 91 %).</li>
+<li><strong>Presence</strong>: the model says whether a behavior occurs in a clip almost as well as a person, except for grooming, which it misses in 29 % of the clips where it occurs.</li>
 </ul>
 <div class="cell">
 <div class="cell-output-display">

@@ -139,7 +139,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#body-points" id="toc-body-points" class="nav-link" data-scroll-target="#body-points">Body points</a></li>
   <li><a href="#measures-of-posture-and-movement" id="toc-measures-of-posture-and-movement" class="nav-link" data-scroll-target="#measures-of-posture-and-movement">Measures of posture and movement</a></li>
   <li><a href="#image-measures" id="toc-image-measures" class="nav-link" data-scroll-target="#image-measures">Image measures</a></li>
-  <li><a href="#decision-trees-and-smoothing" id="toc-decision-trees-and-smoothing" class="nav-link" data-scroll-target="#decision-trees-and-smoothing">Decision trees and smoothing</a></li>
+  <li><a href="#decision-trees-temporal-network-and-smoothing" id="toc-decision-trees-temporal-network-and-smoothing" class="nav-link" data-scroll-target="#decision-trees-temporal-network-and-smoothing">Decision trees, temporal network and smoothing</a></li>
   </ul></li>
   <li><a href="#how-the-models-were-tested" id="toc-how-the-models-were-tested" class="nav-link" data-scroll-target="#how-the-models-were-tested">How the models were tested</a></li>
   </ul>
@@ -239,7 +239,7 @@ flowchart TB
   A --&gt; C["&lt;b&gt;Image of the rat&lt;/b&gt;&lt;br/&gt;a square cut around its body"]
   B --&gt; D["&lt;b&gt;Measures of posture and movement&lt;/b&gt;&lt;br/&gt;for each 1.5-s window, and for the 5 to 10 s around it"]
   C --&gt; E["&lt;b&gt;Image measures&lt;/b&gt;&lt;br/&gt;shape, pixel motion and features&lt;br/&gt;from an image network"]
-  D --&gt; F["&lt;b&gt;Decision trees&lt;/b&gt;&lt;br/&gt;give the probability of each behavior"]
+  D --&gt; F["&lt;b&gt;Decision trees + temporal network&lt;/b&gt;&lt;br/&gt;give the probability of each behavior"]
   E --&gt; F
   F --&gt; G["&lt;b&gt;Smoothing&lt;/b&gt;&lt;br/&gt;removes changes too brief to be real"]
   G --&gt; H["&lt;b&gt;One behavior&lt;/b&gt;&lt;br/&gt;every 1/6 s"]
@@ -267,9 +267,14 @@ flowchart TB
 <li><strong>An image network</strong> trained on millions of everyday photos, used without retraining. It turns each image of the rat, and the difference between consecutive images, into numbers that describe its appearance. These are compressed to 64 numbers per frame and summarized over 0.5, 1.5 and 5 s.</li>
 </ul>
 </section>
-<section id="decision-trees-and-smoothing" class="level3">
-<h3 class="anchored" data-anchor-id="decision-trees-and-smoothing">Decision trees and smoothing</h3>
-<p>The classifier is a set of <strong>decision trees</strong> (gradient boosting) that gives, for each window, the probability of each behavior. Rare behaviors such as grooming are given more weight during training, so that the model does not ignore them.</p>
+<section id="decision-trees-temporal-network-and-smoothing" class="level3">
+<h3 class="anchored" data-anchor-id="decision-trees-temporal-network-and-smoothing">Decision trees, temporal network and smoothing</h3>
+<p>Two classifiers give, for each window, the probability of each behavior, and their probabilities are averaged:</p>
+<ul>
+<li>a set of <strong>decision trees</strong> (gradient boosting), which looks at each window with its summaries of the seconds around it;</li>
+<li>a <strong>temporal convolutional network</strong>, which reads the whole sequence of windows of a video and looks up to about 10 s before and after each one.</li>
+</ul>
+<p>Rare behaviors such as grooming are given more weight during training, so that the models do not ignore them.</p>
 <p>The probabilities are then <strong>smoothed</strong> with a model of how behaviors follow each other (a hidden Markov model). It prefers sequences in which a behavior lasts a while, and removes isolated changes of one or two windows.</p>
 </section>
 </section>
