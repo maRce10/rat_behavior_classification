@@ -93,3 +93,12 @@ DINOv2 ViT-B/14 congelada (token CLS + media de parches; 2×1536 por fotograma) 
 **Adoptado (2026-12-12): árboles con DINOv2** como modelo actual (un solo clasificador; la red temporal no suma con DINOv2).
 `niveles.py` usa este modelo por defecto (`NIVELES_MODELO=arboles_tcn` o `arboles` para los anteriores). En GPU DINOv2 procesa
 ~1200 fotogramas/s frente a ~1900 de EfficientNetV2.
+
+## Ronda 11: DINOv3 y recorte rotado (`img_rasgos.py`, `ronda11.py`, `analiza11.py` → `resultados_ronda11.txt`)
+Árboles como el modelo actual; solo cambia la fuente de rasgos de imagen. DINOv3 ViT-B/16 (timm `vit_base_patch16_dinov3.lvd1689m`,
+CLS + media de parches); DINOv2 con el recorte rotado para que el eje Tail_base→Spine_1 apunte arriba (control del eje correcto).
+- DINOv3: F1m 0,797 (−0,016 [−0,054, +0,012] vs DINOv2); Grooming 0,70 → 0,62.
+- DINOv2 rotado: 0,790 (−0,024 [−0,061, −0,003], peor más allá del azar); Grooming 0,61 (−0,11 [−0,29, −0,005]).
+  Probable causa: al acicalarse la rata se curva y el eje cola→lomo cambia rápido, el recorte gira y la corriente de movimiento
+  registra el giro; además la orientación en la arena (p. ej. hacia la pared al hacer rearing) se pierde.
+- Promedios con el rotado: ≈ igual que DINOv2 solo. No se adopta nada; el modelo actual sigue siendo árboles con DINOv2.

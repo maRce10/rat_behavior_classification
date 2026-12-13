@@ -11,3 +11,5 @@ experiments/*/zonas/
 experiments/*/ANOTADORES_privado.md
 *.npz
 experiments/*/dino/
+experiments/*/dino3/
+experiments/*/dino_rot/

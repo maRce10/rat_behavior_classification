@@ -34,10 +34,11 @@ an episode of the reference counts as found when an episode of the model overlap
 ## Every version
 
 The previous model used decision trees with an image network trained on everyday photos (EfficientNetV2). Rows 2 to 4 are changes
-tried on it; rows 5 to 7 replace or join the trees with neural networks; rows 8 to 10 use a different image network (DINOv2).
+tried on it; rows 5 to 7 replace or join the trees with neural networks; rows 8 to 10 use a different image network (DINOv2);
+rows 11 and 12 try a newer image network and a rotated image.
 Differences are against the previous model.
 
-```{r, fig.height=7.4, fig.width=7}
+```{r, fig.height=8.6, fig.width=7}
 vs$version <- factor(vs$version, rev(vs$version)); levels(vs$version) <- stringr::str_wrap(levels(vs$version), 26); vs$Adopted <- factor(c(yes = "Current model", previous = "Previous model", no = "Tried, not adopted")[vs$adopted], c("Current model", "Previous model", "Tried, not adopted"))
 ggplot(vs, aes(f1_macro, version, colour = Adopted)) + geom_point(size = 3.6) +
   geom_text(aes(label = sprintf("%.3f", f1_macro)), nudge_y = 0.3, size = 3.4, show.legend = FALSE) +
@@ -67,6 +68,10 @@ kable(data.frame(Version = as.character(vs$version), `Macro F1` = f2(vs$f1_macro
   from 0.66 to 0.69, and grooming time is now almost unbiased. Adding the temporal network to DINOv2 did not help.
 - **Averaging four models** (trees and temporal network with each image network) was slightly better still (0.819), but needs both
   image networks and two classifiers for each. The extra gain is small and not confirmed, so the simpler model was kept.
+- **DINOv3**, the newer version of DINOv2, was not better, and was worse for grooming (F1 0.62 against 0.70).
+- **Rotating the image so the rat always faces up** made grooming clearly worse (0.61). When a rat grooms it curls up, so its body
+  axis changes quickly and the rotated image spins; the model reads that spinning as movement. The direction the rat faces in
+  the arena (for example towards a wall when rearing) is also lost.
 - All the gains of the last rounds are about 0.01 and their intervals include zero. Choosing the best of many versions with the
   same test animals also flatters the winner a little, so new animals or more labels are needed to confirm them.
 
