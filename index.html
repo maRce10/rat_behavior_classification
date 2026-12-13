@@ -224,7 +224,7 @@ flowchart LR
 <ol type="1">
 <li><strong>Videos and labels.</strong> 68 clips of 14 animals (85 minutes) were labelled moment by moment by a trained person. A second person labelled 45 of the same clips, to know how much two people agree. Two clips whose video files were missing were found again inside the full session recordings.</li>
 <li><strong>Body points.</strong> A pose-tracking network finds 14 points on the rat in every frame.</li>
-<li><strong>Models.</strong> The original model was a sequence network that read the body points. We replaced it with decision trees, and added the seconds around each moment, the shape and motion of the rat in the image, and features from an image network. 12 versions were compared in total (<a href="./models.html">Models tried</a>).</li>
+<li><strong>Models.</strong> The model uses decision trees on the body points, the seconds around each moment, the shape and motion of the rat in the image, and features from an image network. Further changes were then tried on it (<a href="./models.html">Models tried</a>).</li>
 <li><strong>Testing on new rats.</strong> The models will be used on rats they have never seen, so every version was trained without one animal and tested on it, in turn for each of the 14 animals.</li>
 <li><strong>Four ways of measuring.</strong> The current model was checked not only moment by moment, but also for the time spent on each behavior, the number of episodes and whether a behavior appears at all, and compared with a second person (<a href="./performance.html">Performance in detail</a>).</li>
 </ol>
@@ -232,7 +232,7 @@ flowchart LR
 </section>
 <section id="performance-of-the-current-model" class="level2">
 <h2 class="anchored" data-anchor-id="performance-of-the-current-model">Performance of the current model</h2>
-<p>The current model combines body points, the seconds around each moment, image shape and motion, and image-network features, and was trained with the two recovered clips. All values are for rats left out of training, averaged over 4 trainings.</p>
+<p>The current model combines body points, the seconds around each moment, image shape and motion, and image-network features. All values are for rats left out of training, averaged over 4 trainings.</p>
 <div class="cell">
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
