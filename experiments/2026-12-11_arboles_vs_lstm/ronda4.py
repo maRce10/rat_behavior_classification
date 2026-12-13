@@ -2,7 +2,7 @@ from ronda3 import *   # carga D con H,C,Q,P (silueta)
 from sklearn.decomposition import PCA
 from sklearn.metrics import confusion_matrix
 import os
-IMG=os.environ.get('IMG','cnn'); W_=1536 if IMG.startswith('dino') else 1280   # IMG=dino: rasgos de DINOv2 (ronda 10) en vez de EfficientNetV2
+IMG=os.environ.get('IMG','cnn'); W_=2048 if IMG=='dino_l' else 1536 if IMG.startswith('dino') else 1280   # IMG=dino: rasgos de DINOv2 (ronda 10) en vez de EfficientNetV2
 Z={d['id']:np.load(f"{IMG}/{d['id']}.npy").astype('f4') for d in D}
 # PCA no supervisada por corriente (apariencia / movimiento), ajustada con una muestra de fotogramas de todos los videos
 g=np.random.RandomState(0); smp=np.vstack([z[g.choice(len(z),min(600,len(z)),replace=False)] for z in Z.values()])

@@ -102,3 +102,16 @@ CLS + media de parches); DINOv2 con el recorte rotado para que el eje Tail_base�
   Probable causa: al acicalarse la rata se curva y el eje cola→lomo cambia rápido, el recorte gira y la corriente de movimiento
   registra el giro; además la orientación en la arena (p. ej. hacia la pared al hacer rearing) se pierde.
 - Promedios con el rotado: ≈ igual que DINOv2 solo. No se adopta nada; el modelo actual sigue siendo árboles con DINOv2.
+
+## Ronda 12: DINOv2 ViT-L/14 (`img_rasgos.py dinov2_l`, `ronda11.py` con IMG=dino_l, `analiza12.py` → `resultados_ronda12.txt`)
+- ViT-L: F1m 0,798 (−0,015 [−0,051, +0,014] vs ViT-B); Grooming 0,62 (−0,09 [−0,28, +0,04]); exactitud 0,855.
+- ViT-B + ViT-L promediados: 0,809 (≈ igual). No se adopta. Grooming oscila 0,61–0,70 entre redes de imagen con IC muy anchos:
+  el 0,70 de ViT-B puede ser en parte suerte de la elección.
+
+## Ronda 13: redes de video autosupervisadas (`vid_rasgos.py`, `ronda13.py`, `analiza13.py` → `resultados_ronda13.txt`)
+Añadidas al modelo actual (árboles con DINOv2), como R3D-18 en la ronda 6: un vector cada 4 fotogramas con 16 fotogramas
+centrados, recorte 224 sin rotar, congeladas; PCA 48; media y sd en 0,4, 1,5 y 5 s.
+- + VideoMAE ViT-B (MCG-NJU/videomae-base): 0,810 (−0,002 [−0,036, +0,027]); Grooming igual (0,70). No aporta.
+- + V-JEPA 2 ViT-L (facebook/vjepa2-vitl-fpc64-256): 0,802 (−0,011 [−0,040, +0,010]); Grooming 0,65. No aporta.
+Conclusión de las rondas 9-13: ninguna red de imagen, de video ni clasificador mejora de forma clara al modelo actual;
+las diferencias (±0,01-0,02) están dentro de la variación entre ratas. El límite son los datos (pocos episodios de Grooming).

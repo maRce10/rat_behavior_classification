@@ -1,17 +1,18 @@
 """Ronda 11: rasgos de imagen por fotograma con otra red o con el recorte rotado.
   python img_rasgos.py dinov3      -> dino3/<id>.npy : DINOv3 ViT-B/16 (timm, congelada), recorte 224 sin rotar
+  python img_rasgos.py dinov2_l    -> dino_l/<id>.npy : DINOv2 ViT-L/14 (ronda 12), recorte 224 sin rotar; float16 (frames, 2*2048)
   python img_rasgos.py dinov2_rot  -> dino_rot/<id>.npy : DINOv2 ViT-B/14, recorte 224 rotado para que el eje cola->lomo apunte arriba
 Rasgos: token CLS + media de los parches, para apariencia (gris x3) y movimiento (|f(t)-f(t-2)|, |f(t+2)-f(t)|, |f(t+2)-f(t-2)|, x4),
 igual que dino_rasgos.py. float16 (frames, 2*1536). Eje del cuerpo: Tail_base -> Spine_1 (DLC), suavizado con mediana móvil de 15."""
 import os,sys,glob,re,unicodedata,numpy as np,pandas as pd,cv2,torch
 V=sys.argv[1]; MAXF=int(sys.argv[2]) if len(sys.argv)>2 else 10**9; dev='cuda'
-B='/home/m/Dropbox/Projects/CIN-2/'; O=os.path.dirname(os.path.abspath(__file__))+{'dinov3':'/dino3/','dinov2_rot':'/dino_rot/'}[V]; os.makedirs(O,exist_ok=True)
+B='/home/m/Dropbox/Projects/CIN-2/'; O=os.path.dirname(os.path.abspath(__file__))+{'dinov3':'/dino3/','dinov2_rot':'/dino_rot/','dinov2_l':'/dino_l/'}[V]; os.makedirs(O,exist_ok=True)
 def cl(n): n=re.sub(r"dlc.*","",unicodedata.normalize('NFC',n.lower())); return n.replace(" ","").replace("-","").replace("_","").replace("ó","")
 if V=='dinov3':
     import timm; m=timm.create_model('vit_base_patch16_dinov3.lvd1689m',pretrained=True,num_classes=0); NP=m.num_prefix_tokens
     def feats(t): o=m.forward_features(t); return torch.cat([o[:,0],o[:,NP:].mean(1)],1)
 else:
-    m=torch.hub.load('facebookresearch/dinov2','dinov2_vitb14')
+    m=torch.hub.load('facebookresearch/dinov2','dinov2_vitl14' if V=='dinov2_l' else 'dinov2_vitb14')
     def feats(t): o=m.forward_features(t); return torch.cat([o['x_norm_clstoken'],o['x_norm_patchtokens'].mean(1)],1)
 m=m.eval().to(dev).half(); ROT=V.endswith('_rot')
 mu=torch.tensor([.485,.456,.406],device=dev).view(1,3,1,1); sd=torch.tensor([.229,.224,.225],device=dev).view(1,3,1,1)

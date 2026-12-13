@@ -1,0 +1,14 @@
+semilla 0 lista
+semilla 1 lista
+semilla 2 lista
+semilla 3 lista
+
+F1 macro y por conducta, ventana (V) y episodio (E); promedio de 4 semillas
+config                     V-F1m   acc  Despl Groom Inmov Reari Resti   E-F1m  Despl Groom Inmov Reari Resti
+DINOv2 (actual)            0.811 0.852  0.75  0.70  0.78  0.90  0.92   0.691  0.76  0.61  0.59  0.84  0.67
++ VideoMAE                 0.810 0.850  0.75  0.70  0.78  0.90  0.92   0.689  0.75  0.62  0.58  0.83  0.65
++ V-JEPA 2                 0.802 0.851  0.75  0.65  0.78  0.90  0.92   0.683  0.74  0.57  0.59  0.84  0.68
+
+Diferencias vs DINOv2 (actual) (IC95 bootstrap por rata): V-F1m, V-Grooming, E-F1m, E-Grooming
++ VideoMAE                -0.002 [-0.036, +0.027]  +0.001 [-0.150, +0.136]  -0.004 [-0.042, +0.038]  +0.011 [-0.176, +0.167]
++ V-JEPA 2                -0.011 [-0.040, +0.010]  -0.057 [-0.192, +0.040]  -0.010 [-0.039, +0.014]  -0.044 [-0.177, +0.042]
