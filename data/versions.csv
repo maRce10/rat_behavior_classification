@@ -1,0 +1,11 @@
+step,version,f1_macro,accuracy,grooming_f1,adopted,difference,ci_low,ci_high
+1,Pose + time context (trees),0.759,0.806,0.56,yes,,,
+2,+ fine movement and stillness measures,0.771,0.827,0.57,no,,,
+3,+ silhouette and pixel motion,0.767,0.829,0.55,yes,,,
+4,+ image network on the rat,0.788,0.848,0.60,yes,0.023,0.005,0.045
+5,+ video network (motion clips),0.785,0.843,0.60,no,-0.003,-0.019,0.013
+6,+ extra weight for grooming,0.794,0.848,0.63,no,0.006,-0.011,0.026
+7,+ two recovered clips,0.799,0.850,0.65,yes,0.011,-0.012,0.033
+8,+ image motion by body zone and head rhythm,0.804,0.850,0.66,no,0.005,-0.012,0.015
+9,+ second model on the sequence of predictions,0.769,0.840,0.58,no,-0.031,-0.057,-0.008
+10,+ minimum duration for each behavior,0.798,0.849,0.64,no,-0.001,-0.004,0.001

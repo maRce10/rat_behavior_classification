@@ -1,0 +1,156 @@
+[
+  {
+    "objectID": "performance.html",
+    "href": "performance.html",
+    "title": "Performance in detail",
+    "section": "",
+    "text": "A model that labels every moment of a video can be used to answer different questions, and it can be good at one and poor at another:\n\n\n\n\n\n\n\n\nQuestion\nCheck\nWhat can go wrong\n\n\n\n\nWhat is the rat doing at each moment?\nMoment by moment (F1 of the windows)\nEvery disagreement counts\n\n\nHow much time does it spend on each behavior?\nSeconds of each behavior per clip\nErrors in opposite directions cancel out; a consistent bias does not\n\n\nHow many times does it start each behavior?\nEpisodes: each episode of the reference must be matched by one of the model that overlaps it by at least half\nOne wrong moment in the middle of a long episode splits it in two\n\n\nDoes it show the behavior at all?\nPresence or absence in each clip\nOne short false episode is enough to say “present”\n\n\n\nAll four were measured for the best model and for a second person, both compared with the reference person, on the 45 clips labelled by both people. The model was always tested on animals it had not seen."
+  },
+  {
+    "objectID": "performance.html#four-questions-four-checks",
+    "href": "performance.html#four-questions-four-checks",
+    "title": "Performance in detail",
+    "section": "",
+    "text": "A model that labels every moment of a video can be used to answer different questions, and it can be good at one and poor at another:\n\n\n\n\n\n\n\n\nQuestion\nCheck\nWhat can go wrong\n\n\n\n\nWhat is the rat doing at each moment?\nMoment by moment (F1 of the windows)\nEvery disagreement counts\n\n\nHow much time does it spend on each behavior?\nSeconds of each behavior per clip\nErrors in opposite directions cancel out; a consistent bias does not\n\n\nHow many times does it start each behavior?\nEpisodes: each episode of the reference must be matched by one of the model that overlaps it by at least half\nOne wrong moment in the middle of a long episode splits it in two\n\n\nDoes it show the behavior at all?\nPresence or absence in each clip\nOne short false episode is enough to say “present”\n\n\n\nAll four were measured for the best model and for a second person, both compared with the reference person, on the 45 clips labelled by both people. The model was always tested on animals it had not seen."
+  },
+  {
+    "objectID": "performance.html#how-it-looks",
+    "href": "performance.html#how-it-looks",
+    "title": "Performance in detail",
+    "section": "How it looks",
+    "text": "How it looks\nEach row is the sequence of behaviors of one clip, as labelled by each person and by the model."
+  },
+  {
+    "objectID": "performance.html#summary",
+    "href": "performance.html#summary",
+    "title": "Performance in detail",
+    "section": "Summary",
+    "text": "Summary"
+  },
+  {
+    "objectID": "performance.html#time-spent-on-each-behavior",
+    "href": "performance.html#time-spent-on-each-behavior",
+    "title": "Performance in detail",
+    "section": "Time spent on each behavior",
+    "text": "Time spent on each behavior\nConcordance (Lin’s coefficient) is 1 when the seconds of a behavior are exactly the same as those of the reference in every clip. Bias is the average difference in seconds per clip (positive = more than the reference).\n\n\n\n\n\n\n\n\n\n\n\n\n\nBehavior\nReference (s per clip)\nModel: concordance\nModel: bias (s)\nPerson: concordance\nPerson: bias (s)\n\n\n\n\nLocomotion\n5.7\n0.89\n-0.5\n0.92\n-1.1\n\n\nGrooming\n3.7\n0.79\n-1.1\n0.98\n-0.2\n\n\nImmobility\n25.9\n0.92\n-0.0\n0.88\n+4.3\n\n\nRearing\n16.8\n0.94\n+0.6\n0.98\n+0.3\n\n\nResting\n23.4\n0.99\n+1.0\n0.95\n-3.4\n\n\n\n\n\n\nTime is what the model measures best. For immobility and resting it agrees with the reference as well as or better than the second person. The two people draw the line between these two behaviors differently: the second person marks 4 s more immobility and 3 s less resting per clip.\nGrooming is underestimated by about 1 s per clip, close to 30 % of the real grooming time. This is a bias, not only noise: results on grooming time will be systematically low."
+  },
+  {
+    "objectID": "performance.html#number-of-episodes",
+    "href": "performance.html#number-of-episodes",
+    "title": "Performance in detail",
+    "section": "Number of episodes",
+    "text": "Number of episodes\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nBehavior\nReference (episodes per clip)\nModel (episodes per clip)\nModel: episodes found\nModel: episode F1\nPerson: episodes found\nPerson: episode F1\n\n\n\n\nLocomotion\n3.8\n3.1\n68 %\n0.75\n69 %\n0.74\n\n\nGrooming\n0.8\n0.6\n51 %\n0.59\n91 %\n0.94\n\n\nImmobility\n5.8\n4.9\n52 %\n0.56\n77 %\n0.73\n\n\nRearing\n4.2\n3.9\n80 %\n0.82\n93 %\n0.92\n\n\nResting\n0.7\n0.8\n62 %\n0.60\n64 %\n0.55\n\n\n\n\n\n\nCounting episodes is harder than measuring time. The model finds fewer episodes than the reference: it merges or skips short ones.\nFor locomotion it is at the level of the second person; for rearing close to it.\nFor grooming it finds about half of the episodes, against 91 % for the second person. The problem is mostly whole episodes that are missed, not episodes found with the wrong limits.\nFor resting, people also disagree on episodes (F1 0.55), so episode counts of resting are uncertain whoever makes them."
+  },
+  {
+    "objectID": "performance.html#presence-in-the-clip",
+    "href": "performance.html#presence-in-the-clip",
+    "title": "Performance in detail",
+    "section": "Presence in the clip",
+    "text": "Presence in the clip\n\n\n\n\n\n\n\n\n\n\n\n\n\nBehavior\nClips with the behavior\nModel: agreement\nModel: present and found\nModel: absent and not marked\nPerson: agreement\n\n\n\n\nLocomotion\n87 %\n87 %\n90 %\n67 %\n93 %\n\n\nGrooming\n53 %\n78 %\n70 %\n88 %\n96 %\n\n\nImmobility\n100 %\n98 %\n98 %\n–\n100 %\n\n\nRearing\n84 %\n97 %\n100 %\n82 %\n100 %\n\n\nResting\n36 %\n99 %\n100 %\n99 %\n93 %\n\n\n\n\n\n\nExcept for grooming, the model says whether a behavior is present almost as well as a person.\nIt misses grooming in 30 % of the clips where the reference saw it (the second person in 8 %).\nIt marks locomotion in a third of the clips where the reference saw none, probably because of short movements."
+  },
+  {
+    "objectID": "performance.html#what-the-model-can-be-used-for",
+    "href": "performance.html#what-the-model-can-be-used-for",
+    "title": "Performance in detail",
+    "section": "What the model can be used for",
+    "text": "What the model can be used for\n\n\n\n\n\n\nIn practice\n\n\n\n\nTime spent on locomotion, immobility, rearing and resting: ready, at about the level of a second person.\nNumber of episodes of locomotion and rearing: usable. Of immobility and resting: uncertain, also between people.\nGrooming: time and episodes are underestimated. Results on grooming should be checked by a person until more labelled examples are available.\n\n\n\nThe same checks on all 68 clips (not only those labelled by two people) give very similar values for the model."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Rat behavior models",
+    "section": "",
+    "text": "Scoring rat behavior from video by hand takes hours for every hour of recording. We developed models that label every moment of a video with one of five behaviors, and tested them on rats they had never seen."
+  },
+  {
+    "objectID": "index.html#what-was-done",
+    "href": "index.html#what-was-done",
+    "title": "Rat behavior models",
+    "section": "What was done",
+    "text": "What was done\n\n\n\n\n\n%%{init: {'flowchart': {'wrappingWidth': 700}}}%%\nflowchart LR\n  A[\"&lt;b&gt;Videos&lt;/b&gt;&lt;br/&gt;labelled moment&lt;br/&gt;by moment\"] --&gt; B[\"&lt;b&gt;Tracking&lt;/b&gt;&lt;br/&gt;of body points&lt;br/&gt;in every frame\"]\n  B --&gt; C[\"&lt;b&gt;Training&lt;/b&gt;&lt;br/&gt;of candidate models\"]\n  C --&gt; D[\"&lt;b&gt;Comparison&lt;/b&gt;&lt;br/&gt;on animals not used&lt;br/&gt;for training\"]\n  D -- \"improve and repeat\" --&gt; C\n\n\n\n\n\n\n\nVideos and labels. 68 clips of 14 animals (85 minutes) were labelled moment by moment by a trained person. A second person labelled 45 of the same clips, to know how much two people agree. Two clips whose video files were missing were found again inside the full session recordings.\nBody points. A pose-tracking network finds 14 points on the rat in every frame.\nModels. The original model was a sequence network that read the body points. We replaced it with decision trees, and added the seconds around each moment, the shape and motion of the rat in the image, and features from an image network. 12 versions were compared in total (Models tried).\nTesting on new rats. The models will be used on rats they have never seen, so every version was trained without one animal and tested on it, in turn for each of the 14 animals.\nFour ways of measuring. The current model was checked not only moment by moment, but also for the time spent on each behavior, the number of episodes and whether a behavior appears at all, and compared with a second person (Performance in detail).\n\nDetails on the videos and the models are in Videos and methods."
+  },
+  {
+    "objectID": "index.html#performance-of-the-current-model",
+    "href": "index.html#performance-of-the-current-model",
+    "title": "Rat behavior models",
+    "section": "Performance of the current model",
+    "text": "Performance of the current model\nThe current model combines body points, the seconds around each moment, image shape and motion, and image-network features, and was trained with the two recovered clips. All values are for rats left out of training, averaged over 4 trainings.\n\n\n\n\n\nBehavior\nPrecision\nRecall\nF1\nF1 of a second person\n\n\n\n\nLocomotion\n0.78\n0.73\n0.75\n0.78\n\n\nGrooming\n0.75\n0.57\n0.65\n0.93\n\n\nImmobility\n0.77\n0.80\n0.78\n0.83\n\n\nRearing\n0.88\n0.89\n0.89\n0.95\n\n\nResting\n0.92\n0.92\n0.92\n0.86\n\n\n\n\n\nPrecision is the share of the moments marked by the model that are correct, recall the share of the real moments that it found, and F1 combines both (1 = perfect). The last column compares the second person with the reference person. Overall, the model agrees with the reference on 85 % of the moments (macro F1 0.80).\n\nTime, episodes and presence\n\n\n\n\n\n\n\n\n\nOn the 45 clips labelled by both people:\n\nTime spent on each behavior: the model is at the level of a second person, or better for immobility and resting. Grooming time is underestimated by about 30 %.\nNumber of episodes is harder: the model merges or skips short episodes. It is at the level of a person for locomotion, close for rearing, and finds only about half of the grooming episodes.\nPresence: the model says whether a behavior occurs in a clip almost as well as a person, except for grooming, which it misses in 30 % of the clips where it occurs.\n\n\n\n\n\n\n\n\n\n\nTwo clips as labelled by each person and by the model.\n\n\n\n\n\n\nWhat the model can be used for today\n\n\n\n\nTime spent on locomotion, immobility, rearing and resting: at about the level of a second person.\nNumber of episodes of locomotion and rearing: usable. Of immobility and resting: uncertain, also between people.\nGrooming: time and episodes are underestimated; results should be checked by a person. More labelled examples of grooming are the most promising way to improve it: no change to the model has closed the gap so far."
+  },
+  {
+    "objectID": "index.html#code",
+    "href": "index.html#code",
+    "title": "Rat behavior models",
+    "section": "Code",
+    "text": "Code\nThe experiment scripts are in the experiments folder of the repository. The tracking of body points and the original sequence network come from a pipeline developed in the lab by Laura Montes.\nThis research was done at the Centro de Investigación en Neurociencias (Neuroscience Research Center) of the Universidad de Costa Rica."
+  },
+  {
+    "objectID": "models.html",
+    "href": "models.html",
+    "title": "Models tried",
+    "section": "",
+    "text": "The starting point was a sequence network (LSTM) that reads the body-point measures window after window. In a first test, with 5 groups of animals and the 51 training clips, it was compared with decision trees on the same measures:\n\n\n\n\n\nModel\nMacro F1\nAccuracy\nGrooming F1\n\n\n\n\nOriginal sequence network (LSTM)\n0.61\n65 %\n0.37\n\n\nDecision trees\n0.67\n73 %\n0.34\n\n\nDecision trees + time context\n0.70\n78 %\n0.34\n\n\n\n\n\nDecision trees did better, and adding the time context (the measures of the seconds around each window) improved them further. All later versions build on decision trees with time context."
+  },
+  {
+    "objectID": "models.html#sequence-network-or-decision-trees",
+    "href": "models.html#sequence-network-or-decision-trees",
+    "title": "Models tried",
+    "section": "",
+    "text": "The starting point was a sequence network (LSTM) that reads the body-point measures window after window. In a first test, with 5 groups of animals and the 51 training clips, it was compared with decision trees on the same measures:\n\n\n\n\n\nModel\nMacro F1\nAccuracy\nGrooming F1\n\n\n\n\nOriginal sequence network (LSTM)\n0.61\n65 %\n0.37\n\n\nDecision trees\n0.67\n73 %\n0.34\n\n\nDecision trees + time context\n0.70\n78 %\n0.34\n\n\n\n\n\nDecision trees did better, and adding the time context (the measures of the seconds around each window) improved them further. All later versions build on decision trees with time context."
+  },
+  {
+    "objectID": "models.html#how-the-model-improved",
+    "href": "models.html#how-the-model-improved",
+    "title": "Models tried",
+    "section": "How the model improved",
+    "text": "How the model improved\n\n\n\n\n\n\n\n\n\nBlue: versions adopted. Grey: versions tried and dropped. All on the same 68 clips, with each animal left out of training in turn."
+  },
+  {
+    "objectID": "models.html#every-version-one-animal-left-out",
+    "href": "models.html#every-version-one-animal-left-out",
+    "title": "Models tried",
+    "section": "Every version, one animal left out",
+    "text": "Every version, one animal left out\nFrom here on, every version was tested on all 68 clips, leaving one animal out each time. Each row adds one change to the last adopted version; changes that did not help were dropped. The current model is version 7.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nVersion\nMacro F1\nAccuracy\nGrooming F1\nDifference in macro F1 (95 % interval)\nAdopted\n\n\n\n\nPose + time context (trees)\n0.76\n81 %\n0.56\n\nyes\n\n\n+ fine movement and stillness measures\n0.77\n83 %\n0.57\n\nno\n\n\n+ silhouette and pixel motion\n0.77\n83 %\n0.55\n\nyes\n\n\n+ image network on the rat\n0.79\n85 %\n0.60\n+0.023 [+0.005, +0.045]\nyes\n\n\n+ video network (motion clips)\n0.79\n84 %\n0.60\n-0.003 [-0.019, +0.013]\nno\n\n\n+ extra weight for grooming\n0.79\n85 %\n0.63\n+0.006 [-0.011, +0.026]\nno\n\n\n+ two recovered clips\n0.80\n85 %\n0.65\n+0.011 [-0.012, +0.033]\nyes\n\n\n+ image motion by body zone and head rhythm\n0.80\n85 %\n0.66\n+0.005 [-0.012, +0.015]\nno\n\n\n+ second model on the sequence of predictions\n0.77\n84 %\n0.58\n-0.031 [-0.057, -0.008]\nno\n\n\n+ minimum duration for each behavior\n0.80\n85 %\n0.64\n-0.001 [-0.004, +0.001]\nno\n\n\n\n\n\n\nFine movement and stillness measures raised the score on all clips, but not in a separate check on clips set aside for that purpose. Added on top of silhouette and pixel motion, which capture the same stillness, they gave nothing (0.768 against 0.767), so they were dropped.\nSilhouette and pixel motion improved resting (F1 0.87 to 0.90), because pixel motion separates lying from standing still.\nThe image network gave the only improvement whose interval does not include zero (+0.023). It helped mostly immobility and resting.\nA video network that reads short clips of motion (trained on human actions) added nothing over the image network.\nExtra weight for grooming makes the model mark grooming more often: more grooming is found, but more of what it marks is wrong.\nTwo recovered clips with grooming raised grooming F1 from 0.60 to 0.65. With so few grooming episodes, the interval still includes zero. This is the current model.\nImage motion by body zone (head, trunk, hindquarters), the direction of motion and the rhythm of head movements were meant to catch grooming. They separated resting from immobility better than earlier measures, and helped locomotion a little, but not grooming: the rhythm of the head barely distinguishes grooming from immobility.\nA second model reading the sequence of predictions of the first one made results worse, clearly beyond chance. What it learned from some rats did not hold for a new one.\nA minimum duration for each behavior changed nothing: the smoothing step already removes changes that are too brief.\n\n\n\n\n\n\n\nHow to read small differences\n\n\n\nDifferences of about 0.01 are within what changes between random starts and between animals. Only the image network gave an improvement that is clearly larger than chance. The others point in the expected direction but need more data to be confirmed."
+  },
+  {
+    "objectID": "methods.html",
+    "href": "methods.html",
+    "title": "Videos and methods",
+    "section": "",
+    "text": "Rats were filmed from above, one at a time, in an arena with a dark floor. The rats are white, which makes them easy to see. Clips were cut from longer sessions recorded on different days and before or after a treatment.\n\n\n\n\n\n\nValue\n\n\n\n\nClips\n68\n\n\nAnimals\n14\n\n\nLabelled time\n85 minutes\n\n\nClip length (median, range)\n60 s (15 to 232 s)\n\n\nClips labelled by two people\n45\n\n\n\n\n\nAnimals are identified by their number. Numbers were reused in different groups of animals, so a few “animals” here may join two rats. This makes the tests on new animals slightly stricter, not easier."
+  },
+  {
+    "objectID": "methods.html#the-videos",
+    "href": "methods.html#the-videos",
+    "title": "Videos and methods",
+    "section": "",
+    "text": "Rats were filmed from above, one at a time, in an arena with a dark floor. The rats are white, which makes them easy to see. Clips were cut from longer sessions recorded on different days and before or after a treatment.\n\n\n\n\n\n\nValue\n\n\n\n\nClips\n68\n\n\nAnimals\n14\n\n\nLabelled time\n85 minutes\n\n\nClip length (median, range)\n60 s (15 to 232 s)\n\n\nClips labelled by two people\n45\n\n\n\n\n\nAnimals are identified by their number. Numbers were reused in different groups of animals, so a few “animals” here may join two rats. This makes the tests on new animals slightly stricter, not easier."
+  },
+  {
+    "objectID": "methods.html#how-the-videos-were-labelled",
+    "href": "methods.html#how-the-videos-were-labelled",
+    "title": "Videos and methods",
+    "section": "How the videos were labelled",
+    "text": "How the videos were labelled\nA trained person watched every clip and marked the start of each behavior, so that every moment of the clip has one of the five labels. These labels are the reference for training and testing.\nA second trained person labelled 45 of the same clips independently. Their labels were not used to train anything: they show how much two people agree, which is the most that can be expected from a model (see Performance in detail).\nTwo clips that had labels but no video file were found again inside the full session recordings, by matching the labels with what a model saw in each part of the session. A test with clips of known position placed all of them within 0.1 s."
+  },
+  {
+    "objectID": "methods.html#how-much-of-each-behavior-there-is",
+    "href": "methods.html#how-much-of-each-behavior-there-is",
+    "title": "Videos and methods",
+    "section": "How much of each behavior there is",
+    "text": "How much of each behavior there is\n\n\n\n\n\n\n\n\n\nMost of the time the rats were still (immobility or resting). Grooming takes only 3 % of the time and appears in 28 of the 68 clips, so the models had few examples to learn it from."
+  },
+  {
+    "objectID": "methods.html#how-the-models-work",
+    "href": "methods.html#how-the-models-work",
+    "title": "Videos and methods",
+    "section": "How the models work",
+    "text": "How the models work\n\n\n\n\n\n%%{init: {'flowchart': {'wrappingWidth': 500}}}%%\nflowchart TB\n  A[\"&lt;b&gt;Video&lt;/b&gt;&lt;br/&gt;30 frames per second\"] --&gt; B[\"&lt;b&gt;Body points&lt;/b&gt;&lt;br/&gt;14 points tracked in every frame\"]\n  A --&gt; C[\"&lt;b&gt;Image of the rat&lt;/b&gt;&lt;br/&gt;a square cut around its body\"]\n  B --&gt; D[\"&lt;b&gt;Measures of posture and movement&lt;/b&gt;&lt;br/&gt;for each 1.5-s window, and for the 5 to 10 s around it\"]\n  C --&gt; E[\"&lt;b&gt;Image measures&lt;/b&gt;&lt;br/&gt;shape, pixel motion and features&lt;br/&gt;from an image network\"]\n  D --&gt; F[\"&lt;b&gt;Decision trees&lt;/b&gt;&lt;br/&gt;give the probability of each behavior\"]\n  E --&gt; F\n  F --&gt; G[\"&lt;b&gt;Smoothing&lt;/b&gt;&lt;br/&gt;removes changes too brief to be real\"]\n  G --&gt; H[\"&lt;b&gt;One behavior&lt;/b&gt;&lt;br/&gt;every 1/6 s\"]\n\n\n\n\n\n\n\nBody points\nA pose-tracking network (DeepLabCut) was trained in the lab to find 14 points on the rat in every frame: nose, ears, four points along the spine, hips, tail base and three points along the tail (see the figure on the home page).\n\n\nMeasures of posture and movement\nThe video is divided into windows of 1.5 s (45 frames), one starting every 1/6 s. For each window, the model gets measures such as body length and elongation, speed of the body and of the head, bending of the spine and distances between points, summarized as mean, variation, minimum and maximum.\nA single window is often not enough: a rat that stops for a moment while walking looks like a still rat. So the model also gets the same measures averaged over 1.5, 3, 5 and 10 s around each window. This “time context” was the first large improvement.\n\n\nImage measures\nBody points do not show everything. From above, a rat lying down and a rat standing still have almost the same points. Three kinds of image measures were added, all from a square cut around the rat:\n\nShape of the silhouette (area, length, width). It did not separate lying from standing.\nPixel motion: how much the image of the rat changes between frames. A resting rat moves much less than an immobile but alert one, so this measure separated the two well.\nAn image network trained on millions of everyday photos, used without retraining. It turns each image of the rat, and the difference between consecutive images, into numbers that describe its appearance. These are compressed to 64 numbers per frame and summarized over 0.5, 1.5 and 5 s.\n\n\n\nDecision trees and smoothing\nThe classifier is a set of decision trees (gradient boosting) that gives, for each window, the probability of each behavior. Rare behaviors such as grooming are given more weight during training, so that the model does not ignore them.\nThe probabilities are then smoothed with a model of how behaviors follow each other (a hidden Markov model). It prefers sequences in which a behavior lasts a while, and removes isolated changes of one or two windows."
+  },
+  {
+    "objectID": "methods.html#how-the-models-were-tested",
+    "href": "methods.html#how-the-models-were-tested",
+    "title": "Videos and methods",
+    "section": "How the models were tested",
+    "text": "How the models were tested\nThe models will be used on rats they have never seen. An animal’s own way of moving is easy to learn, so testing on new clips of the same animals gives scores that are too high. Every version was therefore tested leaving one animal out: the model is trained with all the other animals and tested on the one left out, and this is repeated for each of the 14 animals.\n\nThe scores pool the predictions for all animals.\nEach version was trained 4 times with different random starts, and scores are averaged.\nTo judge whether a difference between two versions is real, the animals were resampled many times (bootstrap). A 95 % interval of the difference that does not include zero means the improvement is unlikely to be chance.\n\nPrecision is the share of the moments labelled as a behavior by the model that are correct, recall the share of the real moments of that behavior that the model found, and F1 combines both (1 = perfect). Macro F1 is the average F1 of the five behaviors, so rare behaviors count as much as common ones."
+  }
+]
