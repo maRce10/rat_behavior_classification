@@ -1,4 +1,6 @@
 """Distance moved by the rat, in cm, from DeepLabCut output and a calibration made with calibrate.py.
+The setup may have one calibration for all videos, or one per video (calibrate.py --per-video); videos without a
+calibration in a per-video setup are skipped and listed.
 
 Position = mean of the spine points (Spine_1, Center, Spine_2 by default), using only points with likelihood above 0.6,
 gaps interpolated, smoothed with a 5-frame median. The path is measured at about 6 positions per second, so small
@@ -47,14 +49,19 @@ def main():
     o=a.parse_args(); cal=json.load(open(o.calibration))
     if o.setup not in cal: raise SystemExit(f'Setup "{o.setup}" not in {o.calibration}. Available: {list(cal)}')
     c=cal[o.setup]; pts=o.points.split(',')
+    def cal_of(name):   # one calibration for all videos, or the video's own one
+        if not c.get('per_video'): return c
+        return c['videos'].get(name)
     files=sorted({f for i in o.inputs for f in ([i] if os.path.isfile(i) else glob.glob(os.path.join(i,'*DLC*.csv'))) if f.endswith('.csv')})
     filt={f.split('DLC')[0] for f in files if f.endswith('_filtered.csv')}   # if a video has a filtered CSV, use only that one
     files=[f for f in files if f.endswith('_filtered.csv') or f.split('DLC')[0] not in filt]
     S=[]; Bn=[]
     for f in files:
+        name=os.path.basename(f).split('DLC')[0]; cv_=cal_of(name)
+        if cv_ is None: print(f'  {name}: no calibration for this video in setup "{o.setup}", skipped'); continue
         x,y,good=positions(f,pts,o.likelihood); fps=fps_of(f,o.fps); step=max(1,round(fps/6))
-        xc,yc=to_cm(x,y,c); i=np.arange(0,len(xc),step); dd=np.r_[0,np.hypot(np.diff(xc[i]),np.diff(yc[i]))]; t=i/fps
-        name=os.path.basename(f).split('DLC')[0]; dur=len(xc)/fps
+        xc,yc=to_cm(x,y,cv_); i=np.arange(0,len(xc),step); dd=np.r_[0,np.hypot(np.diff(xc[i]),np.diff(yc[i]))]; t=i/fps
+        dur=len(xc)/fps
         S.append(dict(video=name,duration_s=round(dur,1),distance_cm=round(dd.sum(),1),cm_per_min=round(dd.sum()/dur*60,1),
                       frames_with_tracking=round(good,3),setup=o.setup,fps=fps))
         b=(t//o.bin).astype(int)
