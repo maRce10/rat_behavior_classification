@@ -28,9 +28,11 @@ Primera mejora que se repite en selección y confirmación. 68 videos: F1 0,767 
 
 ## Acuerdo entre anotadoras (techo humano)
 
-`acuerdo.py` compara Allen (las etiquetas del proyecto, archivos idénticos) con Silena en los 45 clips del dataset que ambas etiquetaron. CSV copiados de Drive a `etiquetas_drive/`. Salida en `resultados_acuerdo.txt`.
+Anotadores: los nombres reales están en `ANOTADORES_privado.md`, solo en la copia local (no se sube).
 
-A nivel ventana: acuerdo 0,87, kappa 0,82, F1 macro 0,87. F1 por clase: Desplazamiento 0,78, Grooming 0,93, Inmovilidad 0,83, Rearing 0,95, Resting 0,86. La mayor parte del desacuerdo es Resting de Allen marcado Inmovilidad por Silena.
+`acuerdo.py` compara anotador 1 (las etiquetas del proyecto, archivos idénticos) con anotador 2 en los 45 clips del dataset que ambas etiquetaron. CSV copiados de Drive a `etiquetas_drive/`. Salida en `resultados_acuerdo.txt`.
+
+A nivel ventana: acuerdo 0,87, kappa 0,82, F1 macro 0,87. F1 por clase: Desplazamiento 0,78, Grooming 0,93, Inmovilidad 0,83, Rearing 0,95, Resting 0,86. La mayor parte del desacuerdo es Resting de anotador 1 marcado Inmovilidad por anotador 2.
 
 ## Ronda 5: semillas de la CNN
 
@@ -55,7 +57,7 @@ Resultado: R3D-18 no aporta. +cnn+r3d vs +cnn: F1 macro -0,003 [IC95 -0,019, +0,
 - Ninguna mejora es significativa sola; van en la dirección esperada. Clip de la rata 04 no incluido (falta confirmar PRE/POST).
 
 ## Concordancia a cuatro niveles (`niveles.py` → `resultados_niveles.txt`)
-Mejor modelo (ronda 7, +clips, peso de Grooming anidado, rata fuera) vs Allen, y Silena vs Allen en los 45 clips con dos anotadores:
+Mejor modelo (ronda 7, +clips, peso de Grooming anidado, rata fuera) vs anotador 1, y anotador 2 vs anotador 1 en los 45 clips con dos anotadores:
 F1 por ventana; duración por video (sesgo, error absoluto, CCC de Lin); episodios (conteo por video con CCC; P/R/F1 de episodios
 emparejados con IoU ≥ 0,5); presencia/ausencia por video (acuerdo, sensibilidad, especificidad).
 Duración: el modelo está cerca de las personas (CCC 0,80–0,99). Episodios: Grooming e Inmovilidad son los más débiles (F1 0,58 y 0,55).

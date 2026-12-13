@@ -1,26 +1,26 @@
 Concordancia a cuatro niveles (ventana, duración, episodios, presencia) para el mejor modelo (ronda 7, +clips,
-peso de Grooming anidado; rata fuera) frente a Allen, y para Silena frente a Allen (techo humano).
+peso de Grooming anidado; rata fuera) frente a anotador 1, y para anotador 2 frente a anotador 1 (techo humano).
 Unidad temporal: ventanas de 45 fotogramas cada 5 (1/6 s). Un episodio = racha de ventanas consecutivas con la misma
 conducta (se toleran huecos <= 15 fotogramas, que son ventanas de transición sin etiqueta mayoritaria).
-Columnas: F1_ventana; duración en s por video (ref = Allen, media; sesgo = otro - Allen; EAM = error absoluto medio; CCC = concordancia de Lin);
-episodios por video (ref, otro, CCC del conteo; P/R/F1 de episodios emparejados con IoU>=0,5); presencia en el video (proporción de videos con la conducta según Allen,
+Columnas: F1_ventana; duración en s por video (ref = anotador 1, media; sesgo = otro - anotador 1; EAM = error absoluto medio; CCC = concordancia de Lin);
+episodios por video (ref, otro, CCC del conteo; P/R/F1 de episodios emparejados con IoU>=0,5); presencia en el video (proporción de videos con la conducta según anotador 1,
 acuerdo, sensibilidad y especificidad de presencia). Modelo: promedio de 4 semillas. Tiempo etiquetado por video: mediana 60 s (15-232 s).
 
-=== Modelo vs Allen, 68 videos
+=== Modelo vs anotador 1, 68 videos
                 F1_ventana  dur_ref  dur_sesgo  dur_EAM  dur_CCC  ep_ref  ep_otro  ep_CCC  ep_P  ep_R  ep_F1  pres_ref  pres_acuerdo  pres_sens  pres_esp
 Desplazamiento        0.75     5.23      -0.38     1.48     0.89    3.40     2.83    0.85  0.82  0.68   0.74      0.85          0.84       0.86      0.73
 Grooming              0.65     2.61      -0.63     1.38     0.80    0.57     0.43    0.61  0.68  0.51   0.58      0.41          0.82       0.68      0.91
 Inmovilidad           0.78    24.53       0.85     5.62     0.90    5.51     4.62    0.74  0.60  0.51   0.55      1.00          0.98       0.98       NaN
 Rearing               0.89    15.09       0.11     2.26     0.94    3.76     3.47    0.93  0.85  0.78   0.81      0.76          0.98       1.00      0.92
 Resting               0.92    27.36       0.05     2.91     0.99    0.88     0.88    0.84  0.63  0.62   0.63      0.38          1.00       1.00      0.99
-=== Modelo vs Allen, los 45 clips con dos anotadores
+=== Modelo vs anotador 1, los 45 clips con dos anotadores
                 F1_ventana  dur_ref  dur_sesgo  dur_EAM  dur_CCC  ep_ref  ep_otro  ep_CCC  ep_P  ep_R  ep_F1  pres_ref  pres_acuerdo  pres_sens  pres_esp
 Desplazamiento        0.76     5.73      -0.51     1.50     0.89    3.84     3.13    0.83  0.84  0.68   0.75      0.87          0.87       0.90      0.67
 Grooming              0.65     3.68      -1.07     1.83     0.79    0.78     0.56    0.57  0.71  0.51   0.59      0.53          0.78       0.70      0.88
 Inmovilidad           0.79    25.93      -0.04     5.01     0.92    5.76     4.92    0.79  0.61  0.52   0.56      1.00          0.98       0.98       NaN
 Rearing               0.90    16.82       0.63     2.17     0.94    4.18     3.92    0.94  0.85  0.80   0.82      0.84          0.97       1.00      0.82
 Resting               0.93    23.42       0.98     2.39     0.99    0.71     0.76    0.85  0.58  0.62   0.60      0.36          0.99       1.00      0.99
-=== Silena vs Allen, 45 clips (techo humano)
+=== anotador 2 vs anotador 1, 45 clips (techo humano)
                 F1_ventana  dur_ref  dur_sesgo  dur_EAM  dur_CCC  ep_ref  ep_otro  ep_CCC  ep_P  ep_R  ep_F1  pres_ref  pres_acuerdo  pres_sens  pres_esp
 Desplazamiento        0.78     5.19      -1.05     1.19     0.92    3.82     3.22    0.88  0.81  0.69   0.74      0.87          0.93       0.95      0.83
 Grooming              0.93     3.67      -0.24     0.43     0.98    0.78     0.73    0.94  0.97  0.91   0.94      0.53          0.96       0.92      1.00

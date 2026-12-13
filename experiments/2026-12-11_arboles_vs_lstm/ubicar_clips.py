@@ -1,5 +1,5 @@
 """Ubica los 3 clips sin video dentro de las sesiones completas: HGB entrenado con los 68 videos predice probabilidades
-en cada sesion; se desliza la secuencia de etiquetas de Allen y se busca el desfase con mayor log-verosimilitud."""
+en cada sesion; se desliza la secuencia de etiquetas de anotador 1 y se busca el desfase con mayor log-verosimilitud."""
 from common import *
 import joblib
 from sklearn.ensemble import HistGradientBoostingClassifier

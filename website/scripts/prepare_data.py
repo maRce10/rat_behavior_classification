@@ -8,16 +8,16 @@ EXP = os.path.join(os.path.dirname(WEB), 'experiments', '2026-12-11_arboles_vs_l
 DATA = '/home/m/Dropbox/Projects/CIN-2/'          # videos and pose files (not in the repository)
 OUT = os.path.join(WEB, 'data'); FIG = os.path.join(WEB, 'figures')
 EN = ['Locomotion', 'Grooming', 'Immobility', 'Rearing', 'Resting']; DT = 5 / 30
-R = joblib.load(os.path.join(EXP, 'res_niveles.joblib')); V = sorted(R['allen'])
+R = joblib.load(os.path.join(EXP, 'res_niveles.joblib')); V = sorted(R['ref'])
 
 # ---- dataset summary
 rows = []
 for c in range(5):
-    secs = sum(np.sum(R['allen'][v] == c) for v in V) * DT
-    vids = sum(np.any(R['allen'][v] == c) for v in V)
+    secs = sum(np.sum(R['ref'][v] == c) for v in V) * DT
+    vids = sum(np.any(R['ref'][v] == c) for v in V)
     rows.append(dict(behavior=EN[c], minutes=secs / 60, share=0, videos=vids))
 d = pd.DataFrame(rows); d['share'] = d.minutes / d.minutes.sum(); d.to_csv(f'{OUT}/behavior_time.csv', index=False)
-L = np.array([len(R['allen'][v]) * DT for v in V])
+L = np.array([len(R['ref'][v]) * DT for v in V])
 pd.DataFrame([dict(videos=len(V), animals=len(set(R['rat'].values())), minutes=L.sum() / 60, median_s=np.median(L), min_s=L.min(), max_s=L.max(),
                    two_annotators=len(R['hum']))]).to_csv(f'{OUT}/dataset_summary.csv', index=False)
 
@@ -31,7 +31,7 @@ pd.DataFrame(lv).to_csv(f'{OUT}/agreement_levels.csv', index=False)
 # ---- per animal (model, seed 0)
 pr = []
 for r in sorted(set(R['rat'].values())):
-    vv = [v for v in V if R['rat'][v] == r]; y = np.concatenate([R['allen'][v] for v in vv]); p = np.concatenate([R['mod'][v] for v in vv])
+    vv = [v for v in V if R['rat'][v] == r]; y = np.concatenate([R['ref'][v] for v in vv]); p = np.concatenate([R['mod'][v] for v in vv])
     pr.append(dict(animal=r, videos=len(vv), minutes=len(y) * DT / 60, accuracy=np.mean(y == p)))
 pd.DataFrame(pr).to_csv(f'{OUT}/per_animal.csv', index=False)
 
@@ -58,7 +58,7 @@ for c in range(5):
     cands = []
     for v in V:
         if v not in vid or v not in pose: continue
-        y = R['allen'][v]; st = R['start'][v]; i = 0
+        y = R['ref'][v]; st = R['start'][v]; i = 0
         while i < len(y):
             j = i
             while j + 1 < len(y) and y[j + 1] == y[i] and st[j + 1] - st[j] <= 5: j += 1

@@ -1,5 +1,5 @@
 """Concordancia a cuatro niveles (ventana, duración, episodios, presencia) para el mejor modelo (ronda 7, +clips,
-peso de Grooming anidado; rata fuera) frente a Allen, y para Silena frente a Allen (techo humano).
+peso de Grooming anidado; rata fuera) frente a anotador 1, y para anotador 2 frente a anotador 1 (techo humano).
 Unidad temporal: ventanas de 45 fotogramas cada 5 (1/6 s). Un episodio = racha de ventanas consecutivas con la misma
 conducta (se toleran huecos <= 15 fotogramas, que son ventanas de transición sin etiqueta mayoritaria)."""
 import joblib,numpy as np,os,glob,warnings; warnings.filterwarnings('ignore')
@@ -22,12 +22,12 @@ for s in range(4):
         gb=max(G,key=lambda g:f1_score(yt,np.concatenate([P[g][v] for v in ot]),average='macro'))
         for v in V:
             if B['rat'][v]==r: MOD[s,v]=P[gb][v]
-# --- Allen vs Silena en ventanas (como acuerdo.py)
+# --- Anotador 1 vs anotador 2 en ventanas (como acuerdo.py)
 import sys; sys.argv=['x']
 from common import frame_labels,cl,WINDOW_SIZE,STEP_SIZE,B as BASE
 from collections import Counter
 D=os.path.dirname(os.path.abspath(__file__))+'/etiquetas_drive/'; k=lambda f:cl(os.path.splitext(os.path.basename(f))[0])
-al={k(f):f for f in glob.glob(D+'allen/*.csv')}; si={k(f):f for f in glob.glob(D+'silena/*.csv')}
+al={k(f):f for f in glob.glob(D+'anotador1/*.csv')}; si={k(f):f for f in glob.glob(D+'anotador2/*.csv')}
 def win(fl):
     o=[]; st=[]
     for a in range(0,len(fl)-WINDOW_SIZE,STEP_SIZE):
@@ -81,12 +81,12 @@ Vh=sorted(HUM); mod45=media([niveles([(B['y'][v],MOD[s,v],E['start'][v]) for v i
 hum45=niveles([HUM[c] for c in Vh])
 pd.set_option('display.width',250); pd.set_option('display.max_columns',30)
 out=[]
-for nom,R in (('Modelo vs Allen, 68 videos',mod68),(f'Modelo vs Allen, los {len(Vh)} clips con dos anotadores',mod45),(f'Silena vs Allen, {len(Vh)} clips (techo humano)',hum45)):
+for nom,R in (('Modelo vs anotador 1, 68 videos',mod68),(f'Modelo vs anotador 1, los {len(Vh)} clips con dos anotadores',mod45),(f'anotador 2 vs anotador 1, {len(Vh)} clips (techo humano)',hum45)):
     out.append(f'\n=== {nom}\n'+pd.DataFrame(R).T.round(2).to_string())
-txt=__doc__+'\nColumnas: F1_ventana; duración en s por video (ref = Allen, media; sesgo = otro - Allen; EAM = error absoluto medio; CCC = concordancia de Lin);\n'\
- 'episodios por video (ref, otro, CCC del conteo; P/R/F1 de episodios emparejados con IoU>=0,5); presencia en el video (proporción de videos con la conducta según Allen,\n'\
+txt=__doc__+'\nColumnas: F1_ventana; duración en s por video (ref = anotador 1, media; sesgo = otro - anotador 1; EAM = error absoluto medio; CCC = concordancia de Lin);\n'\
+ 'episodios por video (ref, otro, CCC del conteo; P/R/F1 de episodios emparejados con IoU>=0,5); presencia en el video (proporción de videos con la conducta según anotador 1,\n'\
  'acuerdo, sensibilidad y especificidad de presencia). Modelo: promedio de 4 semillas. Tiempo etiquetado por video: mediana 60 s (15-232 s).\n'+''.join(out)
 open('resultados_niveles.txt','w').write(txt); print(txt)
 # para el sitio: tablas y secuencias por video (semilla 0) para etogramas
-joblib.dump(dict(mod68=mod68,mod45=mod45,hum45=hum45,mod={v:MOD[0,v] for v in V},allen={v:B['y'][v] for v in V},start={v:E['start'][v] for v in V},
+joblib.dump(dict(mod68=mod68,mod45=mod45,hum45=hum45,mod={v:MOD[0,v] for v in V},ref={v:B['y'][v] for v in V},start={v:E['start'][v] for v in V},
                  rat={v:B['rat'][v] for v in V},hum=HUM),'res_niveles.joblib')

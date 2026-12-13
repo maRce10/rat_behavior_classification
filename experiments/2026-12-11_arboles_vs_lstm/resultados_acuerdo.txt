@@ -1,18 +1,18 @@
-Allen = nuestras etiquetas (archivo identico): 67 de 67
+Anotador 1 = nuestras etiquetas (archivo identico): 67 de 67
 clips con ambas y en nuestro dataset: 45
 
-== fotograma: n=106782 acuerdo 0.852 kappa 0.797 F1 macro (Silena vs Allen) 0.859
+== fotograma: n=106782 acuerdo 0.852 kappa 0.797 F1 macro (Anotador 2 vs anotador 1) 0.859
 {'Desplazamiento': 0.77, 'Grooming': 0.92, 'Inmovilidad': 0.81, 'Rearing': 0.94, 'Resting': 0.86}
-filas=Allen, columnas=Silena ['Desplazamiento', 'Grooming', 'Inmovilidad', 'Rearing', 'Resting']
+filas=anotador 1, columnas=anotador 2 ['Desplazamiento', 'Grooming', 'Inmovilidad', 'Rearing', 'Resting']
 [[ 6945     9  2442   279     0]
  [   18  4530   546     3     0]
  [ 1320   156 32502  1662  1734]
  [    9     3  1053 21678     0]
  [  150     3  6399     0 25341]]
 
-== ventana 1,5 s: n=20174 acuerdo 0.867 kappa 0.816 F1 macro (Silena vs Allen) 0.870
+== ventana 1,5 s: n=20174 acuerdo 0.867 kappa 0.816 F1 macro (Anotador 2 vs anotador 1) 0.870
 {'Desplazamiento': 0.78, 'Grooming': 0.93, 'Inmovilidad': 0.83, 'Rearing': 0.95, 'Resting': 0.86}
-filas=Allen, columnas=Silena ['Desplazamiento', 'Grooming', 'Inmovilidad', 'Rearing', 'Resting']
+filas=anotador 1, columnas=anotador 2 ['Desplazamiento', 'Grooming', 'Inmovilidad', 'Rearing', 'Resting']
 [[ 977    2  388   33    0]
  [   0  896   95    1    0]
  [ 122   28 6214  228  349]
