@@ -1,6 +1,6 @@
 behavior,precision,recall,f1,human_f1
-Locomotion,0.76,0.71,0.73,0.78
-Grooming,0.77,0.67,0.71,0.93
+Locomotion,0.78,0.73,0.75,0.78
+Grooming,0.71,0.70,0.70,0.93
 Immobility,0.78,0.79,0.78,0.83
-Rearing,0.87,0.90,0.89,0.95
+Rearing,0.89,0.90,0.90,0.95
 Resting,0.92,0.92,0.92,0.86

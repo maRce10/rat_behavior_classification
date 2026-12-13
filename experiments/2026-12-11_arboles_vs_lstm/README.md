@@ -80,3 +80,16 @@ Red densa (2 capas) y red convolucional temporal (6 bloques dilatados, ~±10 s),
 - Promedio de probabilidades árboles + red temporal: F1m 0,808 (+0,010 [−0,015, +0,042]); Grooming 0,65 → 0,71 (+0,068 [−0,047, +0,215]);
   episodios 0,662 → 0,685 (+0,022 [−0,025, +0,064]); episodios de Resting 0,63 → 0,69. Mejor resultado hasta ahora, pero los IC incluyen el cero.
 - El HMM es esencial para los episodios con cualquier modelo (sin él, F1 de episodios ~0,51-0,52).
+
+## Ronda 10: DINOv2 como red de imagen (`dino_rasgos.py`, `ronda10.py`, `analiza10.py` → `resultados_ronda10.txt`)
+DINOv2 ViT-B/14 congelada (token CLS + media de parches; 2×1536 por fotograma) en vez de EfficientNetV2-S; mismo recorte, misma PCA
+(32 por corriente; `IMG=dino` en ronda4.py), mismos árboles, misma red temporal, mismo HMM. Rata fuera, 4 semillas.
+- Árboles: EfficientNet 0,798 → DINOv2 0,811 (+0,014 [−0,015, +0,047]); Grooming 0,65 → 0,70; episodios 0,662 → 0,691.
+  Un solo modelo con DINOv2 iguala al actual (árboles + red temporal con EfficientNet, 0,808).
+- DINOv2 árboles + red temporal: 0,801 (la red temporal no suma con DINOv2).
+- Los 4 modelos promediados (árboles y red temporal con cada red de imagen): 0,819, Grooming 0,72, episodios 0,705;
+  vs actual +0,011 [−0,006, +0,024]. Mejor hasta ahora, IC incluye cero. Ojo: elegir la mejor de muchas configuraciones con la
+  misma validación infla un poco su resultado.
+**Adoptado (2026-12-12): árboles con DINOv2** como modelo actual (un solo clasificador; la red temporal no suma con DINOv2).
+`niveles.py` usa este modelo por defecto (`NIVELES_MODELO=arboles_tcn` o `arboles` para los anteriores). En GPU DINOv2 procesa
+~1200 fotogramas/s frente a ~1900 de EfficientNetV2.

@@ -39,8 +39,8 @@ flowchart LR
    Two clips whose video files were missing were found again inside the full session recordings.
 2. **Body points.** A pose-tracking network finds 14 points on the rat in every frame.
 3. **Models.** The model reads the body points, the seconds around each moment, the shape and motion of the rat in the image, and
-   features from an image network. Two classifiers combine them, decision trees and a temporal network that reads the sequence of
-   moments, and their results are averaged. Several alternatives were tried ([Models tried](models.qmd)).
+   features from an image network (DINOv2). Decision trees combine them into the probability of each behavior. Several alternatives
+   were tried, including neural networks and another image network ([Models tried](models.qmd)).
 4. **Testing on new rats.** The models will be used on rats they have never seen, so every version was trained without one animal and
    tested on it, in turn for each of the `r ds$animals` animals.
 5. **Four ways of measuring.** The current model was checked not only moment by moment, but also for the time spent on each behavior,
@@ -51,8 +51,8 @@ Details on the videos and the models are in [Videos and methods](methods.qmd).
 
 ## Performance of the current model
 
-The current model combines body points, the seconds around each moment, image shape and motion, and image-network features, with
-decision trees and a temporal network averaged. All values are for rats left out of training, averaged over 4 trainings.
+The current model combines body points, the seconds around each moment, image shape and motion, and image-network features (DINOv2),
+with decision trees. All values are for rats left out of training, averaged over 4 trainings.
 
 ```{r}
 kable(data.frame(Behavior = fb$behavior, Precision = f2(fb$precision), Recall = f2(fb$recall), F1 = f2(fb$f1), `F1 of a second person` = f2(fb$human_f1),
@@ -80,11 +80,11 @@ ggplot(long, aes(value, behavior, colour = source, shape = source)) + geom_point
 On the 45 clips labelled by both people:
 
 - **Time spent** on each behavior: the model is at the level of a second person, or better for immobility and resting.
-  Grooming time is underestimated by about 20 %.
+  Grooming time is underestimated by about 7 %.
 - **Number of episodes** is harder: the model merges or skips short episodes. It is at the level of a person for locomotion,
-  close for rearing, better than a second person for resting, and finds 57 % of the grooming episodes (a person 91 %).
+  close for rearing, better than a second person for resting, and finds 62 % of the grooming episodes (a person 91 %).
 - **Presence**: the model says whether a behavior occurs in a clip almost as well as a person, except for grooming, which it misses
-  in 29 % of the clips where it occurs.
+  in 19 % of the clips where it occurs.
 
 ```{r, fig.height=5.6, fig.width=7}
 etho(subset(eth, clip %in% c("Clip 1", "Clip 2")))

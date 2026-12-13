@@ -1,4 +1,4 @@
-"""Concordancia a cuatro niveles (ventana, duración, episodios, presencia) para el modelo actual (ronda 9: árboles + red temporal,
+"""Concordancia a cuatro niveles (ventana, duración, episodios, presencia) para el modelo actual (ronda 10: árboles con rasgos DINOv2,
 peso de Grooming anidado; rata fuera) frente a anotador 1, y para anotador 2 frente a anotador 1 (techo humano).
 Unidad temporal: ventanas de 45 fotogramas cada 5 (1/6 s). Un episodio = racha de ventanas consecutivas con la misma
 conducta (se toleran huecos <= 15 fotogramas, que son ventanas de transición sin etiqueta mayoritaria)."""
@@ -13,9 +13,15 @@ def viterbi(p,st,pri,A_):
     for i in range(n-1,0,-1): o[i-1]=b[i,o[i]]
     return o
 E=joblib.load('res_ronda7_extra.joblib'); B=joblib.load('res_ronda7_base.joblib'); V=sorted(B['y']); rats=sorted(set(B['rat'][v] for v in V))
-# modelo actual (ronda 9): promedio de probabilidades árboles + red temporal. NIVELES_ARBOLES=1 para el modelo anterior (solo árboles)
+# Modelo según NIVELES_MODELO: 'dino' (actual, ronda 10: árboles con rasgos DINOv2), 'arboles_tcn' (ronda 9: árboles + red temporal,
+# EfficientNetV2) o 'arboles' (ronda 7: árboles, EfficientNetV2)
 import os
-if not os.environ.get('NIVELES_ARBOLES'):
+NM=os.environ.get('NIVELES_MODELO','dino')
+if NM=='dino':
+    D10=joblib.load('res_ronda10_dino.joblib')
+    for s_ in range(4):
+        for v in V: E[s_,v]=D10[s_,v]
+elif NM=='arboles_tcn':
     T9=np.load('prob9_tcn.npz')
     for s_ in range(4):
         for v in V: p_,pri_,A0=E[s_,v]; E[s_,v]=((p_+T9[f'{s_}|{v}'])/2,pri_,A0)

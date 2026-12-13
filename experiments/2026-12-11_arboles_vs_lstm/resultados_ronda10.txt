@@ -1,0 +1,19 @@
+semilla 0 lista
+semilla 1 lista
+semilla 2 lista
+semilla 3 lista
+
+F1 macro y por conducta, ventana (V) y episodio (E); promedio de 4 semillas
+config                                         V-F1m  Despl Groom Inmov Reari Resti   E-F1m  Despl Groom Inmov Reari Resti
+EfficientNet: árboles                          0.798  0.75  0.65  0.78  0.89  0.92   0.662  0.74  0.58  0.55  0.81  0.63
+DINOv2: árboles                                0.811  0.75  0.70  0.78  0.90  0.92   0.691  0.76  0.61  0.59  0.84  0.67
+EfficientNet: árboles + red temporal (actual)  0.808  0.73  0.71  0.78  0.89  0.92   0.685  0.73  0.62  0.58  0.81  0.69
+DINOv2: árboles + red temporal                 0.801  0.74  0.68  0.77  0.90  0.91   0.680  0.74  0.54  0.60  0.84  0.67
+las dos: 4 modelos promediados                 0.819  0.75  0.72  0.80  0.90  0.93   0.705  0.75  0.63  0.60  0.82  0.72
+
+Diferencias vs EfficientNet: árboles (IC95 bootstrap por rata): V-F1m, V-Grooming, E-F1m, E-Grooming
+DINOv2: árboles                               +0.014 [-0.015, +0.047]  +0.063 [-0.060, +0.232]  +0.030 [-0.017, +0.068]  +0.032 [-0.131, +0.182]
+
+Diferencias vs EfficientNet: árboles + red temporal (actual) (IC95 bootstrap por rata): V-F1m, V-Grooming, E-F1m, E-Grooming
+DINOv2: árboles + red temporal                -0.007 [-0.030, +0.019]  -0.034 [-0.125, +0.070]  -0.004 [-0.046, +0.032]  -0.069 [-0.194, +0.071]
+las dos: 4 modelos promediados                +0.011 [-0.006, +0.024]  +0.004 [-0.095, +0.078]  +0.021 [-0.017, +0.064]  +0.020 [-0.076, +0.160]

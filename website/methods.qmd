@@ -57,7 +57,7 @@ flowchart TB
   A --> C["<b>Image of the rat</b><br/>a square cut around its body"]
   B --> D["<b>Measures of posture and movement</b><br/>for each 1.5-s window, and for the 5 to 10 s around it"]
   C --> E["<b>Image measures</b><br/>shape, pixel motion and features<br/>from an image network"]
-  D --> F["<b>Decision trees + temporal network</b><br/>give the probability of each behavior"]
+  D --> F["<b>Decision trees</b><br/>give the probability of each behavior"]
   E --> F
   F --> G["<b>Smoothing</b><br/>removes changes too brief to be real"]
   G --> H["<b>One behavior</b><br/>every 1/6 s"]
@@ -86,19 +86,14 @@ of image measures were added, all from a square cut around the rat:
 - **Shape of the silhouette** (area, length, width). It did not separate lying from standing.
 - **Pixel motion**: how much the image of the rat changes between frames. A resting rat moves much less than an immobile but alert
   one, so this measure separated the two well.
-- **An image network** trained on millions of everyday photos, used without retraining. It turns each image of the rat, and the
+- **An image network**, DINOv2 (ViT-B/14), which learned from 142 million images without labels, used without retraining. It turns each image of the rat, and the
   difference between consecutive images, into numbers that describe its appearance. These are compressed to 64 numbers per frame
   and summarized over 0.5, 1.5 and 5 s.
 
-### Decision trees, temporal network and smoothing
+### Decision trees and smoothing
 
-Two classifiers give, for each window, the probability of each behavior, and their probabilities are averaged:
-
-- a set of **decision trees** (gradient boosting), which looks at each window with its summaries of the seconds around it;
-- a **temporal convolutional network**, which reads the whole sequence of windows of a video and looks up to about 10 s before and
-  after each one.
-
-Rare behaviors such as grooming are given more weight during training, so that the models do not ignore them.
+The classifier is a set of **decision trees** (gradient boosting) that gives, for each window, the probability of each behavior.
+Rare behaviors such as grooming are given more weight during training, so that the model does not ignore them.
 
 The probabilities are then **smoothed** with a model of how behaviors follow each other (a hidden Markov model). It prefers
 sequences in which a behavior lasts a while, and removes isolated changes of one or two windows.

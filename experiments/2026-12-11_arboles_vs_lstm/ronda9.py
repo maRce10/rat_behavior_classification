@@ -1,10 +1,10 @@
 """Ronda 9: el paso de combinación con redes en vez de árboles, sobre los mismos rasgos del modelo actual (rasgos9.npz).
   mlp = red densa por ventana; tcn = red convolucional temporal (dilatada, no causal, ~±10 s) sobre la secuencia de ventanas.
 Rata fuera, 4 semillas, pesos balanceados por clase, hiperparámetros fijos (no ajustados con las ratas evaluadas).
-Uso (Python con torch/GPU): python ronda9.py mlp|tcn  -> prob9_<modelo>.npz con las probabilidades por semilla y video."""
+Uso (Python con torch/GPU): python ronda9.py mlp|tcn [rasgos.npz] [sufijo]  -> prob9_<modelo>.npz con las probabilidades por semilla y video."""
 import sys,numpy as np,torch,torch.nn as nn
-M=sys.argv[1]; dev='cuda'
-Z=np.load('rasgos9.npz'); V=sorted(k[2:] for k in Z if k.startswith('X|')); X={v:Z['X|'+v] for v in V}; Y={v:Z['y|'+v] for v in V}
+M=sys.argv[1]; dev='cuda'; FN=sys.argv[2] if len(sys.argv)>2 else 'rasgos9.npz'; SUF=sys.argv[3] if len(sys.argv)>3 else ''
+Z=np.load(FN); V=sorted(k[2:] for k in Z if k.startswith('X|')); X={v:Z['X|'+v] for v in V}; Y={v:Z['y|'+v] for v in V}
 rat={v:v[:2] for v in V}; rats=sorted(set(rat.values())); F=X[V[0]].shape[1]
 class MLP(nn.Module):
     def __init__(s): super().__init__(); s.f=nn.Sequential(nn.Dropout(0.1),nn.Linear(F,256),nn.ReLU(),nn.Dropout(0.3),nn.Linear(256,128),nn.ReLU(),nn.Dropout(0.3),nn.Linear(128,5))
@@ -49,4 +49,4 @@ for seed in range(4):
             with torch.no_grad():
                 for v in te: out[f'{seed}|{v}']=torch.softmax(m(nz(X[v])[None])[0],1).cpu().numpy()
     print(M,'semilla',seed,'lista',flush=True)
-np.savez_compressed(f'prob9_{M}.npz',**out)
+np.savez_compressed(f'prob9_{M}{SUF}.npz',**out)
