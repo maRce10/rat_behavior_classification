@@ -12,6 +12,8 @@ execute:
 website:
   title: "Rat behavior models"
   description: "Automatic classification of rat behavior in video"
+  site-url: https://marce10.github.io/rat_behavior_classification/
+  repo-url: https://github.com/maRce10/rat_behavior_classification
   page-navigation: true
   navbar:
     background: "#ffffff"
@@ -19,14 +21,16 @@ website:
     left:
       - href: index.qmd
         text: Home
-      - href: data.qmd
-        text: Videos and labels
+      - href: models.qmd
+        text: Models tried
+      - href: performance.qmd
+        text: Performance in detail
       - href: methods.qmd
-        text: How the models work
-      - href: comparison.qmd
-        text: Model comparison
-      - href: agreement.qmd
-        text: Time, episodes and presence
+        text: Videos and methods
+    right:
+      - icon: github
+        href: https://github.com/maRce10/rat_behavior_classification
+        aria-label: GitHub repository
   page-footer:
     center: "Centro de Investigación en Neurociencias, Universidad de Costa Rica"
 

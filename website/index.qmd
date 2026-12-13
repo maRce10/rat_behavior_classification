@@ -1,23 +1,19 @@
 ---
 title: "Rat behavior models"
-subtitle: "Research on automatic classification of rat behavior in video"
+subtitle: "Automatic classification of rat behavior in video"
 ---
 
+```{r setup}
+source("_common.R")
+fb <- rd("final_per_behavior.csv"); lv <- rd("agreement_levels.csv"); eth <- rd("ethograms.csv"); vs <- rd("versions.csv"); ds <- rd("dataset_summary.csv")
+```
+
 ::: hero
-Scoring rat behavior from video by hand takes hours for every hour of recording. This site documents how we developed models
-that do it automatically: the videos and labels they learned from, how they work, every version that was compared, and how
-close they come to a second person labelling the same videos.
+Scoring rat behavior from video by hand takes hours for every hour of recording. We developed models that label every moment of
+a video with one of five behaviors, and tested them on rats they had never seen.
 :::
 
 ![The five behaviors, seen from above. Dots and lines are the body points tracked automatically in every frame.](figures/behaviors.png)
-
-## Why
-
-In studies of behavior, the same questions come up again and again: **how much time** does each animal spend doing each thing,
-**how often** does it start doing it, and **does it do it at all**. A model that labels every moment of a video answers all three,
-but each question needs its own check: a model can be good at one and poor at another.
-
-The models recognize five behaviors in videos filmed from above:
 
 | Behavior | What the rat does |
 |---|---|
@@ -27,7 +23,7 @@ The models recognize five behaviors in videos filmed from above:
 | **Rearing** | Stands on the hind legs, often against the wall |
 | **Resting** | Lies down flat, as if to sleep |
 
-## How the work was done
+## What was done
 
 ```{mermaid}
 %%{init: {'flowchart': {'wrappingWidth': 700}}}%%
@@ -38,28 +34,80 @@ flowchart LR
   D -- "improve and repeat" --> C
 ```
 
-| Page | Content |
-|---|---|
-| [Videos and labels](data.qmd) | The videos, how people labelled them, and how much of each behavior there is |
-| [How the models work](methods.qmd) | From the video to a behavior for every moment, and how the models were tested |
-| [Model comparison](comparison.qmd) | All the versions that were tried, and what each one showed |
-| [Time, episodes and presence](agreement.qmd) | How well the best model measures time spent, number of episodes and presence, compared with a second person |
+1. **Videos and labels.** `r ds$videos` clips of `r ds$animals` animals (`r sprintf("%.0f", ds$minutes)` minutes) were labelled moment by
+   moment by a trained person. A second person labelled `r ds$two_annotators` of the same clips, to know how much two people agree.
+   Two clips whose video files were missing were found again inside the full session recordings.
+2. **Body points.** A pose-tracking network finds 14 points on the rat in every frame.
+3. **Models.** The original model was a sequence network that read the body points. We replaced it with decision trees, and added
+   the seconds around each moment, the shape and motion of the rat in the image, and features from an image network.
+   `r nrow(vs) + 2` versions were compared in total ([Models tried](models.qmd)).
+4. **Testing on new rats.** The models will be used on rats they have never seen, so every version was trained without one animal and
+   tested on it, in turn for each of the `r ds$animals` animals.
+5. **Four ways of measuring.** The current model was checked not only moment by moment, but also for the time spent on each behavior,
+   the number of episodes and whether a behavior appears at all, and compared with a second person
+   ([Performance in detail](performance.qmd)).
 
-## Main findings
+Details on the videos and the models are in [Videos and methods](methods.qmd).
 
-- **Simple decision trees with information about what happens before and after each moment beat a sequence network.** They were
-  also faster to train and easier to understand.
-- **Looking at the image of the rat, not only at the tracked points, helped.** It is the only change whose benefit is clear beyond
-  chance, mainly because it separates lying down from standing still.
-- **The model measures time spent in each behavior almost as well as a second person**, except for grooming, which it underestimates.
-- **Counting episodes is harder than measuring time.** The model splits or misses short episodes, and grooming remains the main gap:
-  it finds about half of the grooming episodes, while two people agree on more than nine in ten.
-- **More examples of grooming helped more than any change to the model.** Grooming takes only 3 % of the labelled time.
+## Performance of the current model
+
+The current model combines body points, the seconds around each moment, image shape and motion, and image-network features, and was
+trained with the two recovered clips. All values are for rats left out of training, averaged over 4 trainings.
+
+```{r}
+kable(data.frame(Behavior = fb$behavior, Precision = f2(fb$precision), Recall = f2(fb$recall), F1 = f2(fb$f1), `F1 of a second person` = f2(fb$human_f1),
+                 check.names = FALSE), align = "lrrrr")
+```
+
+**Precision** is the share of the moments marked by the model that are correct, **recall** the share of the real moments that it
+found, and **F1** combines both (1 = perfect). The last column compares the second person with the reference person.
+Overall, the model agrees with the reference on `r pct(vs$accuracy[vs$step == 7])` of the moments (macro F1 `r f2(vs$f1_macro[vs$step == 7])`).
+
+### Time, episodes and presence
+
+```{r, fig.height=5.2, fig.width=9}
+cmp <- subset(lv, source %in% c("Model", "Second annotator"))
+long <- rbind(data.frame(cmp[, c("source", "behavior")], check = "Moment by moment\n(F1)", value = cmp$F1_ventana),
+              data.frame(cmp[, c("source", "behavior")], check = "Time per clip\n(concordance)", value = cmp$dur_CCC),
+              data.frame(cmp[, c("source", "behavior")], check = "Episodes\n(F1)", value = cmp$ep_F1),
+              data.frame(cmp[, c("source", "behavior")], check = "Presence\n(agreement)", value = cmp$pres_acuerdo))
+long$check <- factor(long$check, unique(long$check)); long$behavior <- factor(long$behavior, rev(BEH))
+ggplot(long, aes(value, behavior, colour = source, shape = source)) + geom_point(size = 3.2) + facet_wrap(~check, nrow = 1) +
+  scale_colour_manual(values = c(Model = "#257de0", `Second annotator` = "#f47230")) + scale_x_continuous(limits = c(0.5, 1), breaks = c(0.6, 0.8, 1)) +
+  labs(x = "1 = perfect agreement with the reference person", y = NULL) + th + theme(panel.spacing.x = unit(1.4, "lines"))
+```
+
+On the 45 clips labelled by both people:
+
+- **Time spent** on each behavior: the model is at the level of a second person, or better for immobility and resting.
+  Grooming time is underestimated by about 30 %.
+- **Number of episodes** is harder: the model merges or skips short episodes. It is at the level of a person for locomotion,
+  close for rearing, and finds only about half of the grooming episodes.
+- **Presence**: the model says whether a behavior occurs in a clip almost as well as a person, except for grooming, which it misses
+  in 30 % of the clips where it occurs.
+
+```{r, fig.height=4.2, fig.width=9}
+eth$behavior <- factor(eth$behavior, BEH); eth$track <- factor(eth$track, rev(c("Annotator 1 (reference)", "Annotator 2", "Model")))
+ggplot(eth, aes(xmin = t, xmax = t + 1/6, ymin = as.numeric(track) - 0.38, ymax = as.numeric(track) + 0.38, fill = behavior)) + geom_rect() +
+  facet_wrap(~clip, ncol = 1, scales = "free_x") + scale_fill_manual(values = BC, drop = FALSE) +
+  scale_y_continuous(breaks = 1:3, labels = levels(eth$track)) + labs(x = "Time (s)", y = NULL) + th +
+  theme(panel.grid.major.y = element_blank())
+```
+
+*Two clips as labelled by each person and by the model.*
+
+::: {.callout-tip}
+## What the model can be used for today
+- **Time spent** on locomotion, immobility, rearing and resting: at about the level of a second person.
+- **Number of episodes** of locomotion and rearing: usable. Of immobility and resting: uncertain, also between people.
+- **Grooming**: time and episodes are underestimated; results should be checked by a person. More labelled examples of grooming are
+  the most promising way to improve it: no change to the model has closed the gap so far.
+:::
 
 ## Code
 
-The experiment scripts are in the [experiments](https://github.com/maRce10/rat_behavior_classification/tree/main/experiments)
-folder of the repository. The tracking of body points and the earlier sequence network come from a pipeline developed in the lab by
+The experiment scripts are in the [experiments](https://github.com/maRce10/rat_behavior_classification/tree/main/experiments) folder
+of the repository. The tracking of body points and the original sequence network come from a pipeline developed in the lab by
 Laura Montes.
 
 This research was done at the Centro de Investigación en Neurociencias (Neuroscience Research Center) of the Universidad de Costa Rica.

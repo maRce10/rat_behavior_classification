@@ -1,7 +1,54 @@
 ---
-title: "How the models work"
-subtitle: "From the video to a behavior for every moment"
+title: "Videos and methods"
+subtitle: "What the models learned from, and how they work"
 ---
+
+```{r setup}
+source("_common.R")
+ds <- rd("dataset_summary.csv"); bt <- rd("behavior_time.csv"); pa <- rd("per_animal.csv")
+```
+
+## The videos
+
+Rats were filmed from above, one at a time, in an arena with a dark floor. The rats are white, which makes them easy to see.
+Clips were cut from longer sessions recorded on different days and before or after a treatment.
+
+```{r}
+kable(data.frame(` ` = c("Clips", "Animals", "Labelled time", "Clip length (median, range)", "Clips labelled by two people"),
+                 Value = c(ds$videos, ds$animals, sprintf("%.0f minutes", ds$minutes),
+                           sprintf("%.0f s (%.0f to %.0f s)", ds$median_s, ds$min_s, ds$max_s), ds$two_annotators), check.names = FALSE),
+      align = "lr")
+```
+
+Animals are identified by their number. Numbers were reused in different groups of animals, so a few "animals" here may join two
+rats. This makes the tests on new animals slightly stricter, not easier.
+
+## How the videos were labelled
+
+A trained person watched every clip and marked the start of each behavior, so that every moment of the clip has one of the five
+labels. These labels are the reference for training and testing.
+
+A second trained person labelled `r ds$two_annotators` of the same clips independently. Their labels were not used to train
+anything: they show how much two people agree, which is the most that can be expected from a model (see
+[Performance in detail](performance.qmd)).
+
+Two clips that had labels but no video file were found again inside the full session recordings, by matching the labels with what a
+model saw in each part of the session. A test with clips of known position placed all of them within 0.1 s.
+
+## How much of each behavior there is
+
+```{r, fig.height=3.2, fig.width=8}
+bt$behavior <- factor(bt$behavior, rev(BEH))
+ggplot(bt, aes(minutes, behavior, fill = behavior)) + geom_col(width = 0.65, show.legend = FALSE) +
+  geom_text(aes(label = sprintf("%.0f min (%s)", minutes, pct(share))), hjust = -0.1, colour = INK, size = 3.8) +
+  scale_fill_manual(values = BC) + scale_x_continuous(expand = expansion(c(0, 0.25))) + labs(x = "Labelled time (minutes)", y = NULL) + th
+```
+
+Most of the time the rats were still (immobility or resting). **Grooming takes only 3 % of the time** and appears in
+`r bt$videos[bt$behavior == "Grooming"]` of the `r ds$videos` clips, so the models had few examples to learn it from.
+
+
+## How the models work
 
 ```{mermaid}
 %%{init: {'flowchart': {'wrappingWidth': 500}}}%%
@@ -16,13 +63,13 @@ flowchart TB
   G --> H["<b>One behavior</b><br/>every 1/6 s"]
 ```
 
-## Body points
+### Body points
 
 A pose-tracking network ([DeepLabCut](https://www.mackenziemathislab.org/deeplabcut)) was trained in the lab to find 14 points on the
 rat in every frame: nose, ears, four points along the spine, hips, tail base and three points along the tail (see the
 [figure on the home page](index.qmd)).
 
-## Measures of posture and movement
+### Measures of posture and movement
 
 The video is divided into windows of 1.5 s (45 frames), one starting every 1/6 s. For each window, the model gets measures such as
 body length and elongation, speed of the body and of the head, bending of the spine and distances between points, summarized as
@@ -31,7 +78,7 @@ mean, variation, minimum and maximum.
 A single window is often not enough: a rat that stops for a moment while walking looks like a still rat. So the model also gets
 the same measures averaged over **1.5, 3, 5 and 10 s around each window**. This "time context" was the first large improvement.
 
-## Image measures
+### Image measures
 
 Body points do not show everything. From above, a rat lying down and a rat standing still have almost the same points. Three kinds
 of image measures were added, all from a square cut around the rat:
@@ -43,7 +90,7 @@ of image measures were added, all from a square cut around the rat:
   difference between consecutive images, into numbers that describe its appearance. These are compressed to 64 numbers per frame
   and summarized over 0.5, 1.5 and 5 s.
 
-## Decision trees and smoothing
+### Decision trees and smoothing
 
 The classifier is a set of **decision trees** (gradient boosting) that gives, for each window, the probability of each behavior.
 Rare behaviors such as grooming are given more weight during training, so that the model does not ignore them.

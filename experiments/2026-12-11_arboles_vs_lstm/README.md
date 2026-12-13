@@ -59,3 +59,14 @@ Mejor modelo (ronda 7, +clips, peso de Grooming anidado, rata fuera) vs Allen, y
 F1 por ventana; duración por video (sesgo, error absoluto, CCC de Lin); episodios (conteo por video con CCC; P/R/F1 de episodios
 emparejados con IoU ≥ 0,5); presencia/ausencia por video (acuerdo, sensibilidad, especificidad).
 Duración: el modelo está cerca de las personas (CCC 0,80–0,99). Episodios: Grooming e Inmovilidad son los más débiles (F1 0,58 y 0,55).
+
+## Ronda 8: rasgos por zona, apilado y duración mínima (`zonas.py`, `ronda8.py`, `analiza8.py` → `resultados_ronda8.txt`)
+- Ideas 1-3, `zonas/`: movimiento de píxeles y flujo óptico (Farneback) por zona (cabeza/tronco/cadera, píxel → ancla DLC más cercana), traslación, y ritmo de la cabeza (autocorrelación 2-10 Hz, fracción de potencia 2-8 Hz).
+- Idea 4: un segundo modelo de árboles sobre las probabilidades de la etapa 1 en ±1,5/5/10 s.
+- Idea 5: duración mínima por conducta, elegida de forma anidada para el F1 de episodios.
+
+Resultados (rata fuera, 4 semillas, ventana / episodios):
+- +Z: F1m 0,798 → 0,804 [IC dif −0,012, +0,015]; episodios 0,662 → 0,669. Mejora Desplazamiento (+0,02 ventana, +0,03 episodios) y episodios de Resting (+0,03). Grooming no mejora: el ritmo de la cabeza separa Grooming de Inmovilidad con AUC de solo 0,66.
+- El apilado empeora de forma significativa (−0,031 [−0,057, −0,008]); hasta una recalibración logística simple baja de 0,79 a 0,75: la relación probabilidad → conducta cambia entre ratas.
+- La duración mínima no cambia nada (±0,002).
+- No se adopta nada. El límite para Grooming parece ser la cantidad de ejemplos, no los rasgos.

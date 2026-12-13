@@ -1,6 +1,6 @@
 ---
-title: "Time, episodes and presence"
-subtitle: "What the best model can be used to measure"
+title: "Performance in detail"
+subtitle: "Time, episodes and presence: what the current model can measure"
 ---
 
 ```{r setup}
