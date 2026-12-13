@@ -76,7 +76,7 @@ body length and elongation, speed of the body and of the head, bending of the sp
 mean, variation, minimum and maximum.
 
 A single window is often not enough: a rat that stops for a moment while walking looks like a still rat. So the model also gets
-the same measures averaged over **1.5, 3, 5 and 10 s around each window**. This "time context" was the first large improvement.
+the same measures averaged over **1.5, 3, 5 and 10 s around each window**.
 
 ### Image measures
 

@@ -1,75 +1,59 @@
 ---
 title: "Models tried"
-subtitle: "Every version, and how the model improved"
+subtitle: "Changes tried on the current model, and what each one showed"
 ---
 
 ```{r setup}
 source("_common.R")
-fc <- rd("first_comparison.csv"); vs <- rd("versions.csv"); fb <- rd("final_per_behavior.csv")
+vs <- rd("versions.csv")
 ```
 
-## Sequence network or decision trees
+## The current model
 
-The starting point was a sequence network (LSTM) that reads the body-point measures window after window. In a first test, with
-5 groups of animals and the 51 training clips, it was compared with decision trees on the same measures:
+The current model reads, for every 1.5-s window of video:
 
-```{r}
-kable(data.frame(Model = fc$model, `Macro F1` = f2(fc$f1_macro), Accuracy = pct(fc$accuracy), `Grooming F1` = f2(fc$grooming_f1), check.names = FALSE), align = "lrrr")
-```
+- **body points**: posture and movement measures from the 14 tracked points;
+- **time context**: the same measures over the 1.5 to 10 s around the window;
+- **image shape and motion**: the silhouette of the rat and how much its pixels change between frames;
+- **image-network features**: how the rat looks in the image and how that changes, from a network trained on everyday photos.
 
-Decision trees did better, and adding the **time context** (the measures of the seconds around each window) improved them further.
-All later versions build on decision trees with time context.
+Decision trees turn these into the probability of each behavior, grooming is given extra weight (the amount is chosen with the
+training animals only), and a smoothing step removes changes too brief to be real. Details are in [Videos and methods](methods.qmd).
 
-## How the model improved
+## How changes were compared
 
-```{r, fig.height=3.4, fig.width=8.5}
-ad <- subset(vs, adopted == "yes"); ad$vj <- c(1.4, 1.4, -0.9, 1.4); ad$nx <- c(0.15, 0.15, -0.15, 0.15); ad$hj <- c(0, 0, 1, 0); ad$label <- c("Trees + time context", "+ silhouette and\npixel motion", "+ image network", "+ recovered clips")
-ggplot(ad, aes(step, f1_macro)) + geom_line(colour = "#257de0", linewidth = 1) + geom_point(colour = "#257de0", size = 3.4) +
-  geom_point(data = subset(vs, adopted == "no"), colour = "#b0b0b0", size = 2.6) +
-  geom_text(aes(x = step + nx, label = label, vjust = vj, hjust = hj), size = 3.4, colour = INK, lineheight = 0.9) +
-  scale_x_continuous(breaks = vs$step) + scale_y_continuous(limits = c(0.745, 0.81)) +
-  labs(x = "Version (see the table below)", y = "Macro F1") + th
-```
+Every version was trained 4 times on all clips except those of one animal, tested on that animal, and this was repeated for each of
+the 14 animals. To judge whether a difference from the current model is real, the animals were resampled many times (bootstrap): a
+95 % interval that does not include zero means the difference is unlikely to be chance.
 
-*Blue: versions adopted. Grey: versions tried and dropped. All on the same 68 clips, with each animal left out of training in turn.*
+**Macro F1** is the average F1 of the five behaviors, moment by moment (1 = perfect). **Episode F1** is the same for whole episodes:
+an episode of the reference counts as found when an episode of the model overlaps it by at least half.
 
-## Every version, one animal left out
+## Every version
 
-From here on, every version was tested on all 68 clips, leaving one animal out each time. Each row adds one change to the last
-adopted version; changes that did not help were dropped. The current model is version 7.
-
-```{r, fig.height=3.8, fig.width=8.5}
-vs$version <- factor(vs$version, rev(vs$version)); vs$Adopted <- ifelse(vs$adopted == "yes", "Adopted", "Not adopted")
+```{r, fig.height=2.6, fig.width=8.5}
+vs$version <- factor(vs$version, rev(vs$version)); vs$Adopted <- ifelse(vs$adopted == "yes", "Current model", "Tried, not adopted")
 ggplot(vs, aes(f1_macro, version, colour = Adopted)) + geom_point(size = 3.6) +
-  geom_text(aes(label = sprintf("%.3f", f1_macro)), nudge_y = 0.33, size = 3.4, show.legend = FALSE) +
-  scale_colour_manual(values = c(Adopted = "#257de0", `Not adopted` = "#b0b0b0")) +
+  geom_text(aes(label = sprintf("%.3f", f1_macro)), nudge_y = 0.3, size = 3.4, show.legend = FALSE) +
+  scale_colour_manual(values = c(`Current model` = "#257de0", `Tried, not adopted` = "#b0b0b0")) +
   labs(x = "Macro F1 (1 = perfect)", y = NULL) + th
 ```
 
 ```{r}
 ci <- ifelse(is.na(vs$difference), "", sprintf("%+.3f [%+.3f, %+.3f]", vs$difference, vs$ci_low, vs$ci_high))
 kable(data.frame(Version = as.character(vs$version), `Macro F1` = f2(vs$f1_macro), Accuracy = pct(vs$accuracy), `Grooming F1` = f2(vs$grooming_f1),
-                 `Difference in macro F1 (95 % interval)` = ci, Adopted = vs$adopted, check.names = FALSE), align = "lrrrrc")
+                 `Episode F1` = f2(vs$episode_f1), `Difference in macro F1 (95 % interval)` = ci, check.names = FALSE), align = "lrrrrr")
 ```
 
-- **Fine movement and stillness measures** raised the score on all clips, but not in a separate check on clips set aside for that
-  purpose. Added on top of silhouette and pixel motion, which capture the same stillness, they gave nothing (0.768 against 0.767),
-  so they were dropped.
-- **Silhouette and pixel motion** improved resting (F1 0.87 to 0.90), because pixel motion separates lying from standing still.
-- **The image network** gave the only improvement whose interval does not include zero (+0.023). It helped mostly immobility and resting.
-- **A video network** that reads short clips of motion (trained on human actions) added nothing over the image network.
-- **Extra weight for grooming** makes the model mark grooming more often: more grooming is found, but more of what it marks is wrong.
-- **Two recovered clips** with grooming raised grooming F1 from 0.60 to 0.65. With so few grooming episodes, the interval still
-  includes zero. This is the current model.
 - **Image motion by body zone** (head, trunk, hindquarters), the direction of motion and the rhythm of head movements were meant to
-  catch grooming. They separated resting from immobility better than earlier measures, and helped locomotion a little, but not
-  grooming: the rhythm of the head barely distinguishes grooming from immobility.
+  catch grooming. They separated resting from immobility well and helped locomotion a little, but not grooming: the rhythm of the
+  head barely distinguishes grooming from immobility. The gain is within what changes between trainings and animals.
 - **A second model** reading the sequence of predictions of the first one made results worse, clearly beyond chance. What it learned
   from some rats did not hold for a new one.
 - **A minimum duration for each behavior** changed nothing: the smoothing step already removes changes that are too brief.
 
-::: {.callout-important}
-## How to read small differences
-Differences of about 0.01 are within what changes between random starts and between animals. Only the image network gave an
-improvement that is clearly larger than chance. The others point in the expected direction but need more data to be confirmed.
+::: {.callout-note}
+## What this means for grooming
+None of the changes improved grooming. With grooming taking only 3 % of the labelled time, more labelled examples of grooming are
+the most promising way forward.
 :::
