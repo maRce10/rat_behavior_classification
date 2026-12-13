@@ -11,6 +11,9 @@ ds <- rd("dataset_summary.csv"); bt <- rd("behavior_time.csv"); pa <- rd("per_an
 ## The videos
 
 Rats were filmed from above, one at a time, in an arena with a dark floor. The rats are white, which makes them easy to see.
+All the labelled videos share this setup, so the model has only been tested on it: on a light floor, the brightness threshold
+that separates the rat from the floor (used for its silhouette and pixel motion) would fail, and the body-point tracking and
+image features may also do worse.
 Clips were cut from longer sessions recorded on different days and before or after a treatment.
 
 ```{r}
