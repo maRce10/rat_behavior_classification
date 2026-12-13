@@ -9,3 +9,4 @@ website/.quarto/
 website/*_files/
 experiments/*/zonas/
 experiments/*/ANOTADORES_privado.md
+*.npz

@@ -1,4 +1,4 @@
-Concordancia a cuatro niveles (ventana, duración, episodios, presencia) para el mejor modelo (ronda 7, +clips,
+Concordancia a cuatro niveles (ventana, duración, episodios, presencia) para el modelo actual (ronda 9: árboles + red temporal,
 peso de Grooming anidado; rata fuera) frente a anotador 1, y para anotador 2 frente a anotador 1 (techo humano).
 Unidad temporal: ventanas de 45 fotogramas cada 5 (1/6 s). Un episodio = racha de ventanas consecutivas con la misma
 conducta (se toleran huecos <= 15 fotogramas, que son ventanas de transición sin etiqueta mayoritaria).
@@ -8,18 +8,18 @@ acuerdo, sensibilidad y especificidad de presencia). Modelo: promedio de 4 semil
 
 === Modelo vs anotador 1, 68 videos
                 F1_ventana  dur_ref  dur_sesgo  dur_EAM  dur_CCC  ep_ref  ep_otro  ep_CCC  ep_P  ep_R  ep_F1  pres_ref  pres_acuerdo  pres_sens  pres_esp
-Desplazamiento        0.75     5.23      -0.38     1.48     0.89    3.40     2.83    0.85  0.82  0.68   0.74      0.85          0.84       0.86      0.73
-Grooming              0.65     2.61      -0.63     1.38     0.80    0.57     0.43    0.61  0.68  0.51   0.58      0.41          0.82       0.68      0.91
-Inmovilidad           0.78    24.53       0.85     5.62     0.90    5.51     4.62    0.74  0.60  0.51   0.55      1.00          0.98       0.98       NaN
-Rearing               0.89    15.09       0.11     2.26     0.94    3.76     3.47    0.93  0.85  0.78   0.81      0.76          0.98       1.00      0.92
-Resting               0.92    27.36       0.05     2.91     0.99    0.88     0.88    0.84  0.63  0.62   0.63      0.38          1.00       1.00      0.99
+Desplazamiento        0.73     5.23      -0.35     1.60     0.87    3.40     2.86    0.85  0.80  0.67   0.73      0.85          0.87       0.89      0.77
+Grooming              0.71     2.61      -0.34     1.23     0.84    0.57     0.44    0.64  0.71  0.55   0.62      0.41          0.82       0.68      0.91
+Inmovilidad           0.78    24.53       0.22     5.71     0.90    5.51     4.44    0.73  0.65  0.52   0.58      1.00          0.98       0.98       NaN
+Rearing               0.89    15.09       0.52     2.32     0.95    3.76     3.48    0.92  0.84  0.78   0.81      0.76          0.97       1.00      0.88
+Resting               0.92    27.36      -0.05     3.12     0.99    0.88     0.81    0.82  0.72  0.66   0.69      0.38          0.97       0.99      0.95
 === Modelo vs anotador 1, los 45 clips con dos anotadores
                 F1_ventana  dur_ref  dur_sesgo  dur_EAM  dur_CCC  ep_ref  ep_otro  ep_CCC  ep_P  ep_R  ep_F1  pres_ref  pres_acuerdo  pres_sens  pres_esp
-Desplazamiento        0.76     5.73      -0.51     1.50     0.89    3.84     3.13    0.83  0.84  0.68   0.75      0.87          0.87       0.90      0.67
-Grooming              0.65     3.68      -1.07     1.83     0.79    0.78     0.56    0.57  0.71  0.51   0.59      0.53          0.78       0.70      0.88
-Inmovilidad           0.79    25.93      -0.04     5.01     0.92    5.76     4.92    0.79  0.61  0.52   0.56      1.00          0.98       0.98       NaN
-Rearing               0.90    16.82       0.63     2.17     0.94    4.18     3.92    0.94  0.85  0.80   0.82      0.84          0.97       1.00      0.82
-Resting               0.93    23.42       0.98     2.39     0.99    0.71     0.76    0.85  0.58  0.62   0.60      0.36          0.99       1.00      0.99
+Desplazamiento        0.74     5.73      -0.55     1.74     0.85    3.84     3.14    0.82  0.81  0.66   0.73      0.87          0.89       0.92      0.67
+Grooming              0.74     3.68      -0.77     1.44     0.85    0.78     0.57    0.63  0.78  0.57   0.66      0.53          0.81       0.71      0.93
+Inmovilidad           0.79    25.93      -0.90     5.45     0.91    5.76     4.63    0.77  0.64  0.52   0.57      1.00          0.98       0.98       NaN
+Rearing               0.90    16.82       1.00     2.42     0.94    4.18     3.92    0.93  0.85  0.79   0.82      0.84          0.98       1.00      0.86
+Resting               0.93    23.42       1.22     2.75     0.99    0.71     0.68    0.85  0.73  0.69   0.70      0.36          0.96       1.00      0.93
 === anotador 2 vs anotador 1, 45 clips (techo humano)
                 F1_ventana  dur_ref  dur_sesgo  dur_EAM  dur_CCC  ep_ref  ep_otro  ep_CCC  ep_P  ep_R  ep_F1  pres_ref  pres_acuerdo  pres_sens  pres_esp
 Desplazamiento        0.78     5.19      -1.05     1.19     0.92    3.82     3.22    0.88  0.81  0.69   0.74      0.87          0.93       0.95      0.83

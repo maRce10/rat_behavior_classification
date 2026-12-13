@@ -1,4 +1,4 @@
-"""Concordancia a cuatro niveles (ventana, duración, episodios, presencia) para el mejor modelo (ronda 7, +clips,
+"""Concordancia a cuatro niveles (ventana, duración, episodios, presencia) para el modelo actual (ronda 9: árboles + red temporal,
 peso de Grooming anidado; rata fuera) frente a anotador 1, y para anotador 2 frente a anotador 1 (techo humano).
 Unidad temporal: ventanas de 45 fotogramas cada 5 (1/6 s). Un episodio = racha de ventanas consecutivas con la misma
 conducta (se toleran huecos <= 15 fotogramas, que son ventanas de transición sin etiqueta mayoritaria)."""
@@ -13,6 +13,12 @@ def viterbi(p,st,pri,A_):
     for i in range(n-1,0,-1): o[i-1]=b[i,o[i]]
     return o
 E=joblib.load('res_ronda7_extra.joblib'); B=joblib.load('res_ronda7_base.joblib'); V=sorted(B['y']); rats=sorted(set(B['rat'][v] for v in V))
+# modelo actual (ronda 9): promedio de probabilidades árboles + red temporal. NIVELES_ARBOLES=1 para el modelo anterior (solo árboles)
+import os
+if not os.environ.get('NIVELES_ARBOLES'):
+    T9=np.load('prob9_tcn.npz')
+    for s_ in range(4):
+        for v in V: p_,pri_,A0=E[s_,v]; E[s_,v]=((p_+T9[f'{s_}|{v}'])/2,pri_,A0)
 def pred(s,v,g): p,pri,A_=E[s,v]; p=p.copy(); p[:,1]*=g; return viterbi(p/p.sum(1,keepdims=True),E['start'][v],pri,A_)
 MOD={}
 for s in range(4):

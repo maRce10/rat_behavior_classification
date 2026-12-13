@@ -70,7 +70,7 @@ kable(data.frame(Behavior = m$behavior, `Reference (s per clip)` = sprintf("%.1f
 - **Time is what the model measures best.** For immobility and resting it agrees with the reference as well as or better than the
   second person. The two people draw the line between these two behaviors differently: the second person marks 4 s more immobility
   and 3 s less resting per clip.
-- **Grooming is underestimated** by about 1 s per clip, close to 30 % of the real grooming time. This is a bias, not only noise:
+- **Grooming is underestimated** by about 0.8 s per clip, about 20 % of the real grooming time. This is a bias, not only noise:
   results on grooming time will be systematically low.
 
 ## Number of episodes
@@ -99,9 +99,9 @@ kable(data.frame(Behavior = m$behavior, `Reference (episodes per clip)` = sprint
 
 - **Counting episodes is harder than measuring time.** The model finds fewer episodes than the reference: it merges or skips short ones.
 - For **locomotion** it is at the level of the second person; for **rearing** close to it.
-- For **grooming** it finds about half of the episodes, against 91 % for the second person. The problem is mostly **whole episodes
+- For **grooming** it finds 57 % of the episodes, against 91 % for the second person. The problem is mostly **whole episodes
   that are missed**, not episodes found with the wrong limits.
-- For **resting**, people also disagree on episodes (F1 0.55), so episode counts of resting are uncertain whoever makes them.
+- For **resting**, the model agrees with the reference on episodes better than the second person (F1 0.70 against 0.55): people disagree on where resting starts and ends.
 
 ## Presence in the clip
 
@@ -112,7 +112,7 @@ kable(data.frame(Behavior = m$behavior, `Clips with the behavior` = pct(m$pres_r
 ```
 
 - Except for grooming, the model says whether a behavior is present almost as well as a person.
-- It **misses grooming in 30 % of the clips** where the reference saw it (the second person in 8 %).
+- It **misses grooming in 29 % of the clips** where the reference saw it (the second person in 8 %).
 - It marks **locomotion** in a third of the clips where the reference saw none, probably because of short movements.
 
 ## What the model can be used for

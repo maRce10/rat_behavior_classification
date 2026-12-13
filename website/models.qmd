@@ -1,6 +1,6 @@
 ---
 title: "Models tried"
-subtitle: "Changes tried on the current model, and what each one showed"
+subtitle: "The alternatives tried, and what each one showed"
 ---
 
 ```{r setup}
@@ -17,8 +17,10 @@ The current model reads, for every 1.5-s window of video:
 - **image shape and motion**: the silhouette of the rat and how much its pixels change between frames;
 - **image-network features**: how the rat looks in the image and how that changes, from a network trained on everyday photos.
 
-Decision trees turn these into the probability of each behavior, grooming is given extra weight (the amount is chosen with the
-training animals only), and a smoothing step removes changes too brief to be real. Details are in [Videos and methods](methods.qmd).
+Two classifiers turn these into the probability of each behavior: **decision trees**, which look at each window with its summaries
+of the seconds around it, and a **temporal convolutional network**, which reads the whole sequence of windows. Their probabilities
+are averaged. Grooming is given extra weight (the amount is chosen with the training animals only), and a smoothing step removes
+changes too brief to be real. Details are in [Videos and methods](methods.qmd).
 
 ## How changes were compared
 
@@ -31,12 +33,15 @@ an episode of the reference counts as found when an episode of the model overlap
 
 ## Every version
 
-```{r, fig.height=3.6, fig.width=7}
-vs$version <- factor(vs$version, rev(vs$version)); levels(vs$version) <- stringr::str_wrap(levels(vs$version), 26); vs$Adopted <- ifelse(vs$adopted == "yes", "Current model", "Tried, not adopted")
+The previous model used decision trees alone. Rows 2 to 4 are changes tried on it; rows 5 to 7 replace or join the trees with
+neural networks. Differences are against the previous model.
+
+```{r, fig.height=5.4, fig.width=7}
+vs$version <- factor(vs$version, rev(vs$version)); levels(vs$version) <- stringr::str_wrap(levels(vs$version), 26); vs$Adopted <- factor(c(yes = "Current model", previous = "Previous model", no = "Tried, not adopted")[vs$adopted], c("Current model", "Previous model", "Tried, not adopted"))
 ggplot(vs, aes(f1_macro, version, colour = Adopted)) + geom_point(size = 3.6) +
   geom_text(aes(label = sprintf("%.3f", f1_macro)), nudge_y = 0.3, size = 3.4, show.legend = FALSE) +
-  scale_colour_manual(values = c(`Current model` = "#257de0", `Tried, not adopted` = "#b0b0b0")) +
-  labs(x = "Macro F1 (1 = perfect)", y = NULL) + th
+  scale_colour_manual(values = c(`Current model` = "#257de0", `Previous model` = "#1b3f66", `Tried, not adopted` = "#b0b0b0")) +
+  labs(x = "Macro F1 (1 = perfect)", y = NULL) + th + guides(colour = guide_legend(nrow = 2))
 ```
 
 ```{r}
@@ -51,9 +56,14 @@ kable(data.frame(Version = as.character(vs$version), `Macro F1` = f2(vs$f1_macro
 - **A second model** reading the sequence of predictions of the first one made results worse, clearly beyond chance. What it learned
   from some rats did not hold for a new one.
 - **A minimum duration for each behavior** changed nothing: the smoothing step already removes changes that are too brief.
+- **Neural networks instead of the trees**, a dense network or a temporal convolutional network reading the sequence of windows,
+  did not beat the trees on their own, and were worse at episodes. With 14 animals, more powerful models learn each rat's quirks.
+- **The trees and the temporal network averaged** gave the best results on every measure, and became the current model. The two
+  make different mistakes, so averaging corrects part of each one's errors. Grooming F1 rose from 0.65 to 0.71 and episode F1 from
+  0.66 to 0.69, but the intervals still include zero: the gain points the right way but is not yet confirmed.
 
 ::: {.callout-note}
 ## What this means for grooming
-None of the changes improved grooming. With grooming taking only 3 % of the labelled time, more labelled examples of grooming are
-the most promising way forward.
+Only averaging the trees with the temporal network improved grooming, and not yet beyond chance. With grooming taking only 3 % of
+the labelled time, more labelled examples of grooming remain the most promising way forward.
 :::

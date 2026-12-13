@@ -72,3 +72,11 @@ Resultados (rata fuera, 4 semillas, ventana / episodios):
 - El apilado empeora de forma significativa (−0,031 [−0,057, −0,008]); hasta una recalibración logística simple baja de 0,79 a 0,75: la relación probabilidad → conducta cambia entre ratas.
 - La duración mínima no cambia nada (±0,002).
 - No se adopta nada. El límite para Grooming parece ser la cantidad de ejemplos, no los rasgos.
+
+## Ronda 9: redes en el paso de combinación (`exporta9.py`, `ronda9.py`, `analiza9.py` → `resultados_ronda9.txt`)
+Mismos rasgos que el modelo actual (H,C,P,N; 1372 por ventana), rata fuera, 4 semillas, mismo HMM con peso de Grooming anidado.
+Red densa (2 capas) y red convolucional temporal (6 bloques dilatados, ~±10 s), con hiperparámetros fijos, en GPU (`~/perch_work/venv`).
+- Red densa: F1m 0,798 → 0,781; red temporal: 0,771. Ninguna supera a los árboles; las dos son peores en episodios (−0,05 y −0,04).
+- Promedio de probabilidades árboles + red temporal: F1m 0,808 (+0,010 [−0,015, +0,042]); Grooming 0,65 → 0,71 (+0,068 [−0,047, +0,215]);
+  episodios 0,662 → 0,685 (+0,022 [−0,025, +0,064]); episodios de Resting 0,63 → 0,69. Mejor resultado hasta ahora, pero los IC incluyen el cero.
+- El HMM es esencial para los episodios con cualquier modelo (sin él, F1 de episodios ~0,51-0,52).
