@@ -27,27 +27,31 @@ labelled by both people. The model was always tested on animals it had not seen.
 
 ## How it looks
 
-Each row is the sequence of behaviors of one clip, as labelled by each person and by the model.
+Each row is the sequence of behaviors of one clip, as labelled by each person and by the model. The clips were chosen by rule, not by
+hand: two examples, the clips with the most resting, grooming, rearing and locomotion, one with typical agreement between the model
+and the reference person, and the one where they agree least. Gaps are short moments without a clear majority label.
 
-```{r, fig.height=4.2, fig.width=9}
-eth$behavior <- factor(eth$behavior, BEH); eth$track <- factor(eth$track, rev(c("Annotator 1 (reference)", "Annotator 2", "Model")))
-ggplot(eth, aes(xmin = t, xmax = t + 1/6, ymin = as.numeric(track) - 0.38, ymax = as.numeric(track) + 0.38, fill = behavior)) + geom_rect() +
-  facet_wrap(~clip, ncol = 1, scales = "free_x") + scale_fill_manual(values = BC, drop = FALSE) +
-  scale_y_continuous(breaks = 1:3, labels = levels(eth$track)) + labs(x = "Time (s)", y = NULL) + th +
-  theme(panel.grid.major.y = element_blank())
+::: {.panel-tabset}
+```{r, results="asis", fig.height=3.4, fig.width=7}
+for (cl in unique(eth$clip)) {
+  d <- subset(eth, clip == cl)
+  cat("\n\n## ", cl, "\n\n", sprintf("**%s.** %.0f s; the model agrees with annotator 1 on %s of the time.", d$why[1], max(d$t), pct(d$agreement[1])), "\n\n", sep = "")
+  print(etho(d, facet = FALSE))
+}
 ```
+:::
 
 ## Summary
 
-```{r, fig.height=5.2, fig.width=9}
+```{r, fig.height=7.5, fig.width=7}
 long <- rbind(data.frame(cmp[, c("source", "behavior")], check = "Moment by moment\n(F1)", value = cmp$F1_ventana),
               data.frame(cmp[, c("source", "behavior")], check = "Time per clip\n(concordance)", value = cmp$dur_CCC),
               data.frame(cmp[, c("source", "behavior")], check = "Episodes\n(F1)", value = cmp$ep_F1),
               data.frame(cmp[, c("source", "behavior")], check = "Presence\n(agreement)", value = cmp$pres_acuerdo))
 long$check <- factor(long$check, unique(long$check)); long$behavior <- factor(long$behavior, rev(BEH))
-ggplot(long, aes(value, behavior, colour = source, shape = source)) + geom_point(size = 3.2) + facet_wrap(~check, nrow = 1) +
+ggplot(long, aes(value, behavior, colour = source, shape = source)) + geom_point(size = 3.2) + facet_wrap(~check, nrow = 2) +
   scale_colour_manual(values = c(Model = "#257de0", `Second annotator` = "#f47230")) + scale_x_continuous(limits = c(0.5, 1), breaks = c(0.6, 0.8, 1)) +
-  labs(x = "1 = perfect agreement with the reference person", y = NULL) + th + theme(panel.spacing.x = unit(1.4, "lines"))
+  labs(x = "1 = perfect agreement with the reference person", y = NULL) + th + theme(panel.spacing = unit(1.6, "lines"))
 ```
 
 ## Time spent on each behavior

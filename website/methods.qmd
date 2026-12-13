@@ -37,7 +37,7 @@ model saw in each part of the session. A test with clips of known position place
 
 ## How much of each behavior there is
 
-```{r, fig.height=3.2, fig.width=8}
+```{r, fig.height=3.6, fig.width=7}
 bt$behavior <- factor(bt$behavior, rev(BEH))
 ggplot(bt, aes(minutes, behavior, fill = behavior)) + geom_col(width = 0.65, show.legend = FALSE) +
   geom_text(aes(label = sprintf("%.0f min (%s)", minutes, pct(share))), hjust = -0.1, colour = INK, size = 3.8) +

@@ -35,14 +35,20 @@ for r in sorted(set(R['rat'].values())):
     pr.append(dict(animal=r, videos=len(vv), minutes=len(y) * DT / 60, accuracy=np.mean(y == p)))
 pd.DataFrame(pr).to_csv(f'{OUT}/per_animal.csv', index=False)
 
-# ---- ethograms of two clips
+# ---- ethograms: the two clips of the home page, plus clips chosen by rule (most of each behavior, median and worst agreement)
+H = R['hum']; acc = {v: np.mean(R['mod'][v] == R['ref'][v]) for v in H}
+share = lambda v, c: np.mean(H[v][0] == c)
+pick = ['19oh4mincubdia13postclip3', '16ohhembrassensdia13postclip1']
+for rule in [lambda v: share(v, 4), lambda v: share(v, 1), lambda v: share(v, 3), lambda v: share(v, 0)]:
+    pick.append(max((v for v in H if v not in pick), key=rule))
+srt = sorted(H, key=acc.get); pick.append(next(v for v in srt[len(srt) // 2:] if v not in pick)); pick.append(next(v for v in srt if v not in pick))
+why = ['Example', 'Example', 'Most resting', 'Most grooming', 'Most rearing', 'Most locomotion', 'Typical agreement', 'Worst agreement']
 eth = []
-for v in ('19oh4mincubdia13postclip3', '16ohhembrassensdia13postclip1'):
-    a, s, st = R['hum'][v]; sm = R['start'][v]; m = R['mod'][v]
-    for t, x in zip(st, a): eth.append(dict(clip=v, track='Annotator 1 (reference)', t=t / 30, behavior=EN[x]))
-    for t, x in zip(st, s): eth.append(dict(clip=v, track='Annotator 2', t=t / 30, behavior=EN[x]))
-    for t, x in zip(sm, m): eth.append(dict(clip=v, track='Model', t=t / 30, behavior=EN[x]))
-e = pd.DataFrame(eth); e['clip'] = e['clip'].map({'19oh4mincubdia13postclip3': 'Clip A', '16ohhembrassensdia13postclip1': 'Clip B'}); e.to_csv(f'{OUT}/ethograms.csv', index=False)
+for n, (v, w) in enumerate(zip(pick, why), 1):
+    a, s_, st = H[v]; sm = R['start'][v]; m = R['mod'][v]
+    for track, seq, tt in (('Annotator 1', a, st), ('Annotator 2', s_, st), ('Model', m, sm)):
+        for t, x in zip(tt, seq): eth.append(dict(clip=f'Clip {n}', why=w, agreement=acc[v], track=track, t=t / 30, behavior=EN[x]))
+pd.DataFrame(eth).to_csv(f'{OUT}/ethograms.csv', index=False)
 
 # ---- example frames: middle of the longest bout of each behavior, with tracked body points
 def cl(n):
