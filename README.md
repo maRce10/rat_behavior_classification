@@ -1,4 +1,4 @@
-# Rat behavior models
+# Rat behavior classification
 
 Research on automatic classification of rat behavior (locomotion, grooming, immobility, rearing, resting) in videos filmed from
 above, from tracked body points and images of the rat.

@@ -10,7 +10,7 @@ execute:
   message: false
 
 website:
-  title: "Rat behavior models"
+  title: "Rat behavior classification"
   description: "Automatic classification of rat behavior in video"
   site-url: https://marce10.github.io/rat_behavior_classification/
   repo-url: https://github.com/maRce10/rat_behavior_classification
