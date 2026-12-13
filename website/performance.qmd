@@ -75,6 +75,22 @@ kable(data.frame(Behavior = m$behavior, `Reference (s per clip)` = sprintf("%.1f
 
 ## Number of episodes
 
+::: {.callout-note}
+## What is an episode?
+An **episode** is one uninterrupted stretch of the same behavior, from the moment the rat starts doing it until it switches to
+something else. If a rat rears for 3 s, stays still for 2 s and rears again for 4 s, that is **two episodes of rearing** (7 s of
+rearing in total) and one episode of immobility. Gaps of up to 0.5 s, which are moments of transition without a clear label, do not
+break an episode.
+
+An episode marked by the reference person counts as **found** when the model marks an episode of the same behavior that overlaps it
+by at least half (the time they share is at least half of the time they cover together). **Episodes found** is the share of the
+reference episodes that the model found; **episode F1** also takes into account the episodes the model marks that the reference
+does not have.
+:::
+
+This is why time and episodes can tell different stories: a single wrong moment in the middle of a long episode barely changes the
+time spent on that behavior, but it splits the episode in two and doubles the count.
+
 ```{r}
 kable(data.frame(Behavior = m$behavior, `Reference (episodes per clip)` = sprintf("%.1f", m$ep_ref), `Model (episodes per clip)` = sprintf("%.1f", m$ep_otro),
                  `Model: episodes found` = pct(m$ep_R), `Model: episode F1` = f2(m$ep_F1),

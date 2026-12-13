@@ -26,7 +26,7 @@ Every version was trained 4 times on all clips except those of one animal, teste
 the 14 animals. To judge whether a difference from the current model is real, the animals were resampled many times (bootstrap): a
 95 % interval that does not include zero means the difference is unlikely to be chance.
 
-**Macro F1** is the average F1 of the five behaviors, moment by moment (1 = perfect). **Episode F1** is the same for whole episodes:
+**Macro F1** is the average F1 of the five behaviors, moment by moment (1 = perfect). **Episode F1** is the same for whole episodes ([what is an episode?](performance.qmd#number-of-episodes)):
 an episode of the reference counts as found when an episode of the model overlaps it by at least half.
 
 ## Every version
