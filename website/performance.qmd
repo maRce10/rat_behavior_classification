@@ -115,6 +115,28 @@ kable(data.frame(Behavior = m$behavior, `Clips with the behavior` = pct(m$pres_r
 - It **misses grooming in 19 % of the clips** where the reference saw it (the second person in 8 %).
 - It marks **locomotion** in a third of the clips where the reference saw none, probably because of short movements.
 
+## Distance moved
+
+Besides the behaviors, the tracked body points give the distance each rat walked. The position of the rat is the middle of its
+spine, and the distance is the length of its path. To turn pixels into centimeters, the four corners of the arena floor
+(50 × 50 cm) were marked in one frame: 367 pixels per 50 cm, about 7.3 pixels per cm. The camera was in the same place in all
+sessions (the floor edges move by only a few pixels between videos), so one calibration is used for all of them.
+
+```{r fig.height=4.6, fig.width=6.5}
+dc <- rd("distance_clips.csv")
+r <- cor(dc$cm_per_min, dc$loc_pct)
+ggplot(dc, aes(loc_pct, cm_per_min / 100)) + geom_point(colour = BC[["Locomotion"]], size = 2.6, alpha = .75) +
+  labs(x = "Time annotated as locomotion (% of the clip)", y = "Distance moved (m per minute)") + th
+```
+
+- In the 68 labelled clips the rats moved a median of **2 m per minute** (3.3 cm per second).
+- Distance follows the time a person marked as locomotion (correlation `r sprintf("%.2f", r)`): it is a second, independent
+  measure of activity that needs no classifier.
+- Rats also move some distance while rearing, grooming or turning on the spot, so distance is not zero in clips with little
+  locomotion.
+- For videos filmed in another arena or with the camera in another place, the tools in the repository let the user mark a line or
+  the floor corners once for all videos, or once per video.
+
 ## What the model can be used for
 
 ::: {.callout-tip}
