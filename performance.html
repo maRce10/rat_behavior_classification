@@ -134,6 +134,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#time-spent-on-each-behavior" id="toc-time-spent-on-each-behavior" class="nav-link" data-scroll-target="#time-spent-on-each-behavior">Time spent on each behavior</a></li>
   <li><a href="#number-of-episodes" id="toc-number-of-episodes" class="nav-link" data-scroll-target="#number-of-episodes">Number of episodes</a></li>
   <li><a href="#presence-in-the-clip" id="toc-presence-in-the-clip" class="nav-link" data-scroll-target="#presence-in-the-clip">Presence in the clip</a></li>
+  <li><a href="#distance-moved" id="toc-distance-moved" class="nav-link" data-scroll-target="#distance-moved">Distance moved</a></li>
   <li><a href="#what-the-model-can-be-used-for" id="toc-what-the-model-can-be-used-for" class="nav-link" data-scroll-target="#what-the-model-can-be-used-for">What the model can be used for</a></li>
   </ul>
 </nav>
@@ -498,6 +499,25 @@ What is an episode?
 <li>Except for grooming, the model says whether a behavior is present almost as well as a person.</li>
 <li>It <strong>misses grooming in 19 % of the clips</strong> where the reference saw it (the second person in 8 %).</li>
 <li>It marks <strong>locomotion</strong> in a third of the clips where the reference saw none, probably because of short movements.</li>
+</ul>
+</section>
+<section id="distance-moved" class="level2">
+<h2 class="anchored" data-anchor-id="distance-moved">Distance moved</h2>
+<p>Besides the behaviors, the tracked body points give the distance each rat walked. The position of the rat is the middle of its spine, and the distance is the length of its path. To turn pixels into centimeters, the four corners of the arena floor (50 × 50 cm) were marked in one frame: 367 pixels per 50 cm, about 7.3 pixels per cm. The camera was in the same place in all sessions (the floor edges move by only a few pixels between videos), so one calibration is used for all of them.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="performance_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" width="1950"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>In the 68 labelled clips the rats moved a median of <strong>2 m per minute</strong> (3.3 cm per second).</li>
+<li>Distance follows the time a person marked as locomotion (correlation 0.77): it is a second, independent measure of activity that needs no classifier.</li>
+<li>Rats also move some distance while rearing, grooming or turning on the spot, so distance is not zero in clips with little locomotion.</li>
+<li>For videos filmed in another arena or with the camera in another place, the tools in the repository let the user mark a line or the floor corners once for all videos, or once per video.</li>
 </ul>
 </section>
 <section id="what-the-model-can-be-used-for" class="level2">
