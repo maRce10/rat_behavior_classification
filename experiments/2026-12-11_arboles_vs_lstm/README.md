@@ -115,3 +115,12 @@ centrados, recorte 224 sin rotar, congeladas; PCA 48; media y sd en 0,4, 1,5 y 5
 - + V-JEPA 2 ViT-L (facebook/vjepa2-vitl-fpc64-256): 0,802 (−0,011 [−0,040, +0,010]); Grooming 0,65. No aporta.
 Conclusión de las rondas 9-13: ninguna red de imagen, de video ni clasificador mejora de forma clara al modelo actual;
 las diferencias (±0,01-0,02) están dentro de la variación entre ratas. El límite son los datos (pocos episodios de Grooming).
+
+## Ronda 14: ajuste anidado de hiperparámetros (`ronda14.py`, `correr_ronda14.sh`, `analiza14.py` → `resultados_ronda14.txt`)
+Por cada rata fuera, búsqueda interna (4 grupos de las otras 13 ratas) entre 16 configuraciones de árboles (número de árboles y
+tasa, hojas, mínimo por hoja, regularización, fracción de rasgos), 5 fuerzas del suavizado (tau) y 6 pesos de Grooming.
+La primera ejecución se cortó al cerrarse la sesión con 12 ratas hechas (`ronda14_parte1.log`); sus elecciones se reutilizaron
+y solo se repitieron los entrenamientos finales; ratas 37 y 38 con búsqueda completa. Cada rata se guarda en `ronda14_ratas/`.
+- Las ratas eligieron configuraciones muy distintas (no hay una claramente mejor).
+- Ajustado anidado: F1m 0,807 vs 0,811 con los valores fijos (−0,005 [−0,032, +0,012]); Grooming 0,67 vs 0,70. No se adopta:
+  los valores fijos ya están cerca del óptimo y ajustar con 13 ratas añade ruido.

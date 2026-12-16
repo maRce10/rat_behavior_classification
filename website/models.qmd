@@ -36,10 +36,10 @@ an episode of the reference counts as found when an episode of the model overlap
 The previous model used decision trees with an image network trained on everyday photos (EfficientNetV2). Rows 2 to 4 are changes
 tried on it; rows 5 to 7 replace or join the trees with neural networks; rows 8 to 10 use a different image network (DINOv2);
 rows 11 to 13 try a newer image network, a rotated image and a larger image network;
-rows 14 and 15 add networks that read short video clips.
+rows 14 and 15 add networks that read short video clips; row 16 tunes the settings of the trees and of the smoothing.
 Differences are against the previous model.
 
-```{r, fig.height=10.2, fig.width=7}
+```{r, fig.height=10.8, fig.width=7}
 vs$version <- factor(vs$version, rev(vs$version)); levels(vs$version) <- stringr::str_wrap(levels(vs$version), 26); vs$Adopted <- factor(c(yes = "Current model", previous = "Previous model", no = "Tried, not adopted")[vs$adopted], c("Current model", "Previous model", "Tried, not adopted"))
 ggplot(vs, aes(f1_macro, version, colour = Adopted)) + geom_point(size = 3.6) +
   geom_text(aes(label = sprintf("%.3f", f1_macro)), nudge_y = 0.3, size = 3.4, show.legend = FALSE) +
@@ -77,6 +77,9 @@ kable(data.frame(Version = as.character(vs$version), `Macro F1` = f2(vs$f1_macro
 - **Video networks** (VideoMAE and V-JEPA 2), which learned from videos without labels and read half a second of movement at a
   time, added nothing on top of the current model. An earlier video network trained on human actions (R3D-18) had not helped
   either. The movement measures already in the model seem to capture what these networks see.
+- **Tuning the settings** of the trees (number and size of the trees, learning rate, regularization) and how strongly the
+  smoothing holds each behavior, chosen for each test rat using only the other rats, did not help (0.807). Different rats
+  chose very different settings: the fixed settings were already close to the best, and tuning with 13 animals mostly adds noise.
 - All the gains of the last rounds are about 0.01 and their intervals include zero. Choosing the best of many versions with the
   same test animals also flatters the winner a little, so new animals or more labels are needed to confirm them.
 
