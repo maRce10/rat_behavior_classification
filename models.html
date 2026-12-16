@@ -175,7 +175,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="every-version" class="level2">
 <h2 class="anchored" data-anchor-id="every-version">Every version</h2>
-<p>The previous model used decision trees with an image network trained on everyday photos (EfficientNetV2). Rows 2 to 4 are changes tried on it; rows 5 to 7 replace or join the trees with neural networks; rows 8 to 10 use a different image network (DINOv2); rows 11 to 13 try a newer image network, a rotated image and a larger image network; rows 14 and 15 add networks that read short video clips. Differences are against the previous model.</p>
+<p>The previous model used decision trees with an image network trained on everyday photos (EfficientNetV2). Rows 2 to 4 are changes tried on it; rows 5 to 7 replace or join the trees with neural networks; rows 8 to 10 use a different image network (DINOv2); rows 11 to 13 try a newer image network, a rotated image and a larger image network; rows 14 and 15 add networks that read short video clips; row 16 tunes the settings of the trees and of the smoothing. Differences are against the previous model.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div>
@@ -189,12 +189,12 @@ ul.task-list li input[type="checkbox"] {
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <colgroup>
-<col style="width: 38%">
+<col style="width: 40%">
 <col style="width: 6%">
 <col style="width: 6%">
-<col style="width: 9%">
 <col style="width: 8%">
-<col style="width: 30%">
+<col style="width: 8%">
+<col style="width: 29%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -249,7 +249,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<p>on the sequence of predictions | 0.77| 83 %| 0.58| 0.61| -0.031 [-0.057, -0.008]| |Trees + minimum duration for each behavior | 0.80| 85 %| 0.64| 0.66| -0.001 [-0.004, +0.001]| |Neural network instead of trees | 0.78| 82 %| 0.66| 0.61| -0.017 [-0.046, +0.012]| |Temporal network instead of trees | 0.77| 81 %| 0.66| 0.62| -0.028 [-0.073, +0.018]| |Trees and temporal network averaged | 0.81| 85 %| 0.71| 0.69| +0.010 [-0.015, +0.042]| |Current model: decision trees with DINOv2 | 0.81| 85 %| 0.70| 0.69| +0.014 [-0.015, +0.047]| |DINOv2: trees and temporal network averaged | 0.80| 85 %| 0.68| 0.68| +0.003 [-0.031, +0.039]| |Both image networks: four models averaged | 0.82| 86 %| 0.72| 0.70| +0.021 [-0.007, +0.054]| |DINOv3 instead of DINOv2 | 0.80| 85 %| 0.62| 0.68| -0.001 [-0.029, +0.019]| |DINOv2 with the image rotated so the rat faces up | 0.79| 84 %| 0.61| 0.67| -0.010 [-0.037, +0.006]| |Larger DINOv2 (ViT-L) | 0.80| 86 %| 0.62| 0.68| -0.001 [-0.024, +0.017]| |DINOv2 + video network VideoMAE | 0.81| 85 %| 0.70| 0.69| +0.013 [-0.013, +0.049]| |DINOv2 + video network V-JEPA 2 | 0.80| 85 %| 0.65| 0.68| +0.003 [-0.026, +0.033]|</p>
+<p>on the sequence of predictions | 0.77| 83 %| 0.58| 0.61| -0.031 [-0.057, -0.008]| |Trees + minimum duration for each behavior | 0.80| 85 %| 0.64| 0.66| -0.001 [-0.004, +0.001]| |Neural network instead of trees | 0.78| 82 %| 0.66| 0.61| -0.017 [-0.046, +0.012]| |Temporal network instead of trees | 0.77| 81 %| 0.66| 0.62| -0.028 [-0.073, +0.018]| |Trees and temporal network averaged | 0.81| 85 %| 0.71| 0.69| +0.010 [-0.015, +0.042]| |Current model: decision trees with DINOv2 | 0.81| 85 %| 0.70| 0.69| +0.014 [-0.015, +0.047]| |DINOv2: trees and temporal network averaged | 0.80| 85 %| 0.68| 0.68| +0.003 [-0.031, +0.039]| |Both image networks: four models averaged | 0.82| 86 %| 0.72| 0.70| +0.021 [-0.007, +0.054]| |DINOv3 instead of DINOv2 | 0.80| 85 %| 0.62| 0.68| -0.001 [-0.029, +0.019]| |DINOv2 with the image rotated so the rat faces up | 0.79| 84 %| 0.61| 0.67| -0.010 [-0.037, +0.006]| |Larger DINOv2 (ViT-L) | 0.80| 86 %| 0.62| 0.68| -0.001 [-0.024, +0.017]| |DINOv2 + video network VideoMAE | 0.81| 85 %| 0.70| 0.69| +0.013 [-0.013, +0.049]| |DINOv2 + video network V-JEPA 2 | 0.80| 85 %| 0.65| 0.68| +0.003 [-0.026, +0.033]| |Tree and smoothing settings tuned for each rat (nested) | 0.81| 85 %| 0.67| 0.69| +0.009 [-0.020, +0.037]|</p>
 </div>
 </div>
 <ul>
@@ -264,6 +264,7 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Rotating the image so the rat always faces up</strong> made grooming clearly worse (0.61). When a rat grooms it curls up, so its body axis changes quickly and the rotated image spins; the model reads that spinning as movement. The direction the rat faces in the arena (for example towards a wall when rearing) is also lost.</li>
 <li><strong>A larger DINOv2</strong> (about three times bigger) was not better, and again worse for grooming.</li>
 <li><strong>Video networks</strong> (VideoMAE and V-JEPA 2), which learned from videos without labels and read half a second of movement at a time, added nothing on top of the current model. An earlier video network trained on human actions (R3D-18) had not helped either. The movement measures already in the model seem to capture what these networks see.</li>
+<li><strong>Tuning the settings</strong> of the trees (number and size of the trees, learning rate, regularization) and how strongly the smoothing holds each behavior, chosen for each test rat using only the other rats, did not help (0.807). Different rats chose very different settings: the fixed settings were already close to the best, and tuning with 13 animals mostly adds noise.</li>
 <li>All the gains of the last rounds are about 0.01 and their intervals include zero. Choosing the best of many versions with the same test animals also flatters the winner a little, so new animals or more labels are needed to confirm them.</li>
 </ul>
 <div class="callout callout-style-default callout-note callout-titled">
