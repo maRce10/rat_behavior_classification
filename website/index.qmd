@@ -104,6 +104,9 @@ etho(subset(eth, clip %in% c("Clip 1", "Clip 2")))
   so test it first on a few labelled clips from the new setup.
 :::
 
+The current model is available as a free desktop program for Windows, Mac and Ubuntu, with distance moved:
+[RatPoseID](https://marce10.github.io/RatPoseID/).
+
 ## Code
 
 The experiment scripts are in the [experiments](https://github.com/maRce10/rat_behavior_classification/tree/main/experiments) folder
